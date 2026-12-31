@@ -28,6 +28,22 @@ Go (queue honest, commercial bugs remain) -> v0.3 Go for soft-launch
 simulation review, with P2 items in commercialisation.md. This is a
 simulated-monetisation judgement, not a real-store launch decision.
 
+## Version x scene score matrix (0/1/2, derived from dimension scores above)
+| scene | v0.1 | v0.2 | v0.3 | anchor |
+|---|---|---|---|---|
+| tutorial | 1 | 1 | 1 | new_user sessions 02/04/06/09/13/14/15, complete tick 46-92 |
+| shop/paywall | 1 | 1 | 1 | session-07 purchase tick 0; session-15 paywall 0 gems |
+| ad slot | 0 | 0 | 2 | session-05 BUG-004 x9 rewards; session-11 3 clean rewards |
+| core loop/queue | 1 | 2 | 2 | BUG-002 immortal head v0.1; honest lost rate v0.2+ |
+| end/retention | 1 | 1 | 1 | daily goal tick 1526-2310, no replacement hook |
+
+## Profile evaluation records (agent, non-human)
+| profile | sessions | experience record |
+|---|---|---|
+| new_user | 02/04/06/09/13/14/15 | tutorial <2s agent time, forced promo spend step 3, first lost tick 425-859, paywall unreachable at 0 gems (15) |
+| payer | 01/03/07/12 | expansion tick 0 (07, 60 gems, cap 20->32), payback weak, premium dominant (01/06-class) |
+| returning_user | 05/08/10/11 | return gift tick 0 (+40/+6), ad exploit v0.1 (05) vs clean guard v0.3 (11), daily goal tick 2046-2310 |
+
 ## Sessions
 | session | ver | mode/strategy/profile | label | net | served/lost | key evidence |
 |---|---|---|---|---|---|---|
