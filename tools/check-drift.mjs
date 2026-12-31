@@ -29,9 +29,9 @@ if (ff.status !== 0) { console.error('FAIL ffmpeg frame extraction', String(ff.s
 const buf = ff.stdout;
 const nFrames = Math.floor(buf.length / frameBytes);
 const COLORS = { 'match-start': [255, 255, 255], 'midpoint': [255, 0, 255], 'match-end': [0, 255, 255] };
-function markerFrame(name) {
+function markerFrame(name, startFrame = 0) {
   const [tr, tg, tb] = COLORS[name];
-  for (let f = 0; f < nFrames; f++) {
+  for (let f = startFrame; f < nFrames; f++) {
     let match = 0; const off = f * frameBytes;
     for (let i = 0; i < frameBytes; i += 3) {
       if (Math.abs(buf[off + i] - tr) < 60 && Math.abs(buf[off + i + 1] - tg) < 60 &&
@@ -41,8 +41,10 @@ function markerFrame(name) {
   }
   return null;
 }
+let cursorFrame = 0;
 const decoded = syncs.map(s => {
-  const f = markerFrame(s.marker);
+  const f = markerFrame(s.marker, cursorFrame);
+  if (f !== null) cursorFrame = f + 1;
   return { marker: s.marker, jsonlMs: s.tMs, frame: f, videoMs: f === null ? null : Math.round(f * 1000 / FPS) };
 });
 const allDecoded = decoded.every(d => d.videoMs !== null);

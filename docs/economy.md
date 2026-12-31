@@ -1,4 +1,4 @@
-# Economy / 数值表 (v0.1 values; per-version config in game/config/)
+# Economy / 数值表 (per-version; config in game/config/)
 
 | parameter | v0.1 | meaning |
 |---|---|---|
@@ -22,3 +22,12 @@
 Sources: serve revenue, ad reward, tutorial/daily/return grants.
 Sinks: restock, promo. Gems only sink (shop); no gem source in-session,
 which is itself a review finding (no earn-back path for non-payers).
+
+## Per-version changes
+| parameter | v0.1 | v0.2 | v0.3 |
+|---|---|---|---|
+| patience | 420 | 450 | 450 |
+| serve ticks | 105 | 96 | 96 |
+| promo cost | 20 | 20 | 15 |
+| ad reward | 15 | 15 | 18 |
+Other tabulated values unchanged across versions unless config JSON says otherwise.

@@ -1,4 +1,4 @@
-# 《夜市上线评审》Night Market Launch Review — #16755 playtest-review package
+# 《夜市上线评审》Night Market Launch Review — Order #07743 (Task #16755) playtest-review package
 
 Commercialisation-launch playtest review: an original shop-management
 game (simulated shop/IAP, rewarded-ad slot with funnel events, tutorial,
@@ -59,6 +59,10 @@ Measured max marker drift 150 ms (gate <=200 ms), sessions
   `bug-replay.mjs`, `balance-stats.mjs`.
 - `logs/` — verification evidence incl. `alignment-check.json`.
 
+### Trace JSONL Schema (summary; full spec in traces/SCHEMA.md)
+- header: seq,type,schemaVersion,sessionId,gameVersion,gitCommit,configHash,seed,tickRate,mode,strategy,profile,videoFile,videoOffsetMs,videoTailPaddingMs
+- sync/input/event/snapshot/result: seq,type,tick,tMs plus marker/action/event/state/label payloads; snapshots every 60 ticks.
+
 ## Alignment definition (two layers, no overclaim)
 Logical: JSONL input/event/snapshot share the sim tick clock; the HUD
 shows the same tick. Recording: WebM wall-clock vs JSONL sync markers
@@ -69,7 +73,7 @@ per session. Bounded sync error, not literal zero frame offset.
 ## Supply volume （可供量）
 This order: 1 set. Follow-on capacity: 3-4 sets/month of the same
 specification, reusing the sim/trace/verify pipeline. Includes 2 rounds
-of defect revision.
+of defect revision. Concurrent same-batch orders are sequenced, +2 days per additional order.
 
 ## Licence / provenance
 Original work MIT (LICENSE), granted for AI training/evaluation,

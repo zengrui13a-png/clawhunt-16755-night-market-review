@@ -53,11 +53,11 @@ var state = game.state;
 var policy = sim.createPolicy(strategy, seed,
   mode === 'scripted' ? { fixedInterval: 30 } : null);
 var trace = [], seq = 0, startPerf = null, eventCursor = 0, done = false;
-var queuedKeyAction = null;
+var queuedKeyActions = [];
 function push(rec) { rec.seq = seq++; trace.push(rec); }
 push({ type: 'header', schemaVersion: 1, sessionId: sessionId,
   gameVersion: gameVersion, gitCommit: gitCommit,
-  configHash: gameVersion + '-default', seed: seed, tickRate: sim.TICK_RATE,
+  configHash: 'sha256:computed-by-record-tool-from-game/config/' + gameVersion + '.json', seed: seed, tickRate: sim.TICK_RATE,
   mode: mode, strategy: strategy, profile: profile,
   videoFile: sessionId + '.webm', videoOffsetMs: null, videoTailPaddingMs: 600,
   renderer: 'PlayCanvas 2.25.0 offline (vendor/playcanvas.min.js)',
@@ -79,7 +79,7 @@ var KEY_ACTIONS = { KeyS: { type: 'serve' }, KeyR: { type: 'restock', n: 5 },
   Digit1: { type: 'setPrice', price: 7 }, Digit2: { type: 'setPrice', price: 10 },
   Digit3: { type: 'setPrice', price: 15 } };
 addEventListener('keydown', function (e) {
-  if (KEY_ACTIONS[e.code]) queuedKeyAction = KEY_ACTIONS[e.code];
+  if (KEY_ACTIONS[e.code]) queuedKeyActions.push(KEY_ACTIONS[e.code]);
 });
 
 /* ---------------- PlayCanvas scene (read-only snapshot) ---------------- */
@@ -223,7 +223,7 @@ function stepTick() {
   if (state.tick === Math.floor(sim.DURATION_TICKS / 2)) marker('midpoint');
   var action = { type: 'none' };
   if (mode === 'keyboard-agent') {
-    if (queuedKeyAction) { action = queuedKeyAction; queuedKeyAction = null; }
+    if (queuedKeyActions.length) { action = queuedKeyActions.shift(); }
   } else {
     action = policy(game.snapshot());
   }

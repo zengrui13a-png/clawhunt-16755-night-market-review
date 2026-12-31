@@ -52,19 +52,17 @@ function adStack(sim) {
 }
 const v1 = loadSim('v0.1'), v2 = loadSim('v0.2'), v3 = loadSim('v0.3');
 const checks = [];
-const b1old = bundleCharge(v2), b1new = bundleCharge(v3);
-checks.push(['bug-001 v0.2 bundle charge double-discounted (=19 of gross 30)', b1old === 19, `charge=${b1old}`]);
-checks.push(['bug-001 v0.3 bundle charge single discount (=24 of gross 30)', b1new === 24, `charge=${b1new}`]);
-const b2old = headPatience(v1), b2new = headPatience(v2);
-checks.push(['bug-002 v0.1 head patience never decays', b2old.headPatience === b2old.headMax, JSON.stringify(b2old)]);
-checks.push(['bug-002 v0.2 head patience decays (head lost or aged)', b2new.headPatience === null || b2new.headPatience < b2new.headMax, JSON.stringify(b2new)]);
-const b3old = overflow(v2), b3new = overflow(v3);
-checks.push(['bug-003 v0.2 restock overflows capacity', b3old.stock > b3old.capacity, JSON.stringify(b3old)]);
-checks.push(['bug-003 v0.3 restock clamped, charged only accepted units',
-  b3new.stock === b3new.capacity && b3new.coins === 1000 - (b3new.capacity - 12) * 7, JSON.stringify(b3new)]);
-const b4old = adStack(v2), b4new = adStack(v3);
-checks.push(['bug-004 v0.2 ad rewards stack during watch (>=3)', b4old.adRewards >= 3, JSON.stringify(b4old)]);
-checks.push(['bug-004 v0.3 ad watch guard (exactly 1 reward)', b4new.adRewards === 1, JSON.stringify(b4new)]);
+const b1=[v1,v2,v3].map(bundleCharge);
+checks.push(['bug-001 v0.1+v0.2 double-discounted (=19), v0.3 single (=24)', b1[0]===19&&b1[1]===19&&b1[2]===24, JSON.stringify(b1)]);
+const b2=[v1,v2,v3].map(headPatience);
+checks.push(['bug-002 v0.1 head patience never decays (queue>0)', b2[0].queue>0&&b2[0].headPatience===b2[0].headMax, JSON.stringify(b2[0])]);
+checks.push(['bug-002 v0.2+v0.3 patience decays (lost>0)', b2[1].lost>0&&b2[2].lost>0, JSON.stringify(b2.slice(1))]);
+const b3=[v1,v2,v3].map(overflow);
+checks.push(['bug-003 v0.1+v0.2 restock overflows capacity', b3[0].stock>b3[0].capacity&&b3[1].stock>b3[1].capacity, JSON.stringify(b3.slice(0,2))]);
+checks.push(['bug-003 v0.3 clamped, charged only accepted', b3[2].stock===b3[2].capacity&&b3[2].coins===1000-(b3[2].capacity-12)*7, JSON.stringify(b3[2])]);
+const b4=[v1,v2,v3].map(adStack);
+checks.push(['bug-004 v0.1+v0.2 ad rewards stack (>=3)', b4[0].adRewards>=3&&b4[1].adRewards>=3, JSON.stringify(b4.slice(0,2))]);
+checks.push(['bug-004 v0.3 ad watch guard (exactly 1)', b4[2].adRewards===1, JSON.stringify(b4[2])]);
 let fail = 0;
 for (const [name, ok, detail] of checks) { console.log(`${ok ? 'PASS' : 'FAIL'} ${name} — ${detail}`); if (!ok) fail++; }
 console.log(`bug-checks ${fail === 0 ? 'PASS' : 'FAIL'} (${checks.length - fail}/${checks.length})`);

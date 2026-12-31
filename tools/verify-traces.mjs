@@ -16,6 +16,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
 const require = createRequire(import.meta.url);
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 let failures = 0, passes = 0;
@@ -75,9 +76,12 @@ for (const id of expected) {
   check(`${id} schema header/result/sync x3`, header.type === 'header' && result.type === 'result' && syncs.length === 3,
     `header=${header.type} result=${result.type} sync=${syncs.length}`);
   check(`${id} seq/tick/tMs monotonic`, mono);
-  check(`${id} header fields`, !!(header.gameVersion && header.gitCommit && header.configHash &&
+  let expectedCommit='', expectedHash='';
+  try { expectedCommit = execFileSync('git',['rev-parse','--short=7',header.gameVersion],{cwd:root,encoding:'utf8'}).trim();
+        expectedHash = 'sha256:'+createHash('sha256').update(readFileSync(join(root,'game/config',header.gameVersion+'.json'))).digest('hex'); } catch {}
+  check(`${id} header fields & tag commit & config hash`, !!(header.gameVersion && header.gitCommit===expectedCommit && header.configHash===expectedHash && typeof header.videoOffsetMs==='number' &&
     header.seed != null && header.mode && header.profile && header.strategy),
-    `version=${header.gameVersion} mode=${header.mode} profile=${header.profile}`);
+    `version=${header.gameVersion} commit=${header.gitCommit}/${expectedCommit} offset=${header.videoOffsetMs} mode=${header.mode} profile=${header.profile}`);
   versions[header.gameVersion] = (versions[header.gameVersion] || 0) + 1;
   modes[header.mode] = (modes[header.mode] || 0) + 1;
   profiles[header.profile] = (profiles[header.profile] || 0) + 1;
@@ -119,8 +123,9 @@ for (const id of expected) {
     detail.replayMatch = false;
     check(`${id} replay label/net/served/lost`, false, `tag ${header.gameVersion} sim unavailable (full clone required)`);
   } else {
-    const byTick = new Map();
-    for (const r of recs) if (r.type === 'input') byTick.set(r.tick, r.action);
+    const byTick = new Map(); let dupInputTicks=0;
+    for (const r of recs) if (r.type === 'input') { if (byTick.has(r.tick)) dupInputTicks++; byTick.set(r.tick, r.action); }
+    check(`${id} unique input tick`, dupInputTicks===0, `duplicates=${dupInputTicks}`);
     const g = vsim.createGame(header.seed, { profile: header.profile });
     let snap = g.snapshot();
     while (!snap.done) snap = g.step(byTick.get(snap.tick) || { type: 'none' });
@@ -147,14 +152,16 @@ for (const ev of ['ad_impression', 'ad_reward', 'shop_purchase', 'shop_paywall',
 }
 const reviewDir = join(root, 'review');
 const reviewFiles = existsSync(reviewDir) ? readdirSync(reviewDir).filter(f => f.endsWith('.md')) : [];
-check('review files present', reviewFiles.length >= 5, reviewFiles.join(', '));
-mkdirSync(join(root, 'logs'), { recursive: true });
+const reviewCorpus = reviewFiles.map(f=>readFileSync(join(reviewDir,f),'utf8')).join('\n');
+const missingRefs=[...expected.filter(id=>!reviewCorpus.includes(id)),...['v0.1','v0.2','v0.3','BUG-001','BUG-002','BUG-003','BUG-004'].filter(k=>!reviewCorpus.includes(k))];
+check('review files & version/session/bug refs present', reviewFiles.length>=5 && missingRefs.length===0, missingRefs.length?`missing ${missingRefs.join(',')}`:reviewFiles.join(', '));
+if (process.env.WRITE_ALIGNMENT_LOG==='1') { mkdirSync(join(root, 'logs'), { recursive: true });
 writeFileSync(join(root, 'logs/alignment-check.json'), JSON.stringify({
   generatedAt: new Date().toISOString(), ffmpeg: ffmpegVersion, ffprobe: ffprobeVersion,
   gate: 'total+marker drift <=200ms decoded from WebM frames, 960x540, <=6MiB',
   note: 'per-session marker drift measured by tools/check-drift.mjs decoding the white/magenta/cyan sync flashes from the WebM frames (20fps, 50ms resolution), relative to match-start; replayMatch = recorded inputs replayed through the tagged sim reproduce result label/net/served/lost; videos recorded from the PlayCanvas entry game/index.html',
   passes, failures, versions, modes, profiles, labelsByVersion, funnel,
   maxDriftMs: sessionDetails.length ? Math.max(...sessionDetails.map(d => d.maxDriftMs ?? -1)) : null,
-  sessions: sessionDetails }, null, 2) + '\n');
+  sessions: sessionDetails }, null, 2) + '\n'); }
 console.log(`verify:traces ${failures === 0 ? 'PASS' : 'FAIL'} (${passes} pass, ${failures} fail)`);
 process.exit(failures === 0 ? 0 : 1);

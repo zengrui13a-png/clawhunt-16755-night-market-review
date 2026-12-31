@@ -52,3 +52,23 @@ Ad scene (05 exploit, 11 clean) is the clearest before/after in the
 package. End-of-session scene: daily goal completes mid-session
 (tick ~1500-2300) and nothing replaces it, so the last third has no
 retention pull beyond streak.
+
+
+## Session index (all 15, version/scene anchors)
+|session|version|mode|profile|seed|target|actual|
+|---|---|---|---|---|---|---|
+|session-01|v0.1|strategy-bot|payer|4|high-score|high-score|
+|session-02|v0.1|keyboard-agent|new_user|1|profit|profit|
+|session-03|v0.1|scripted|payer|22|breakeven|breakeven|
+|session-04|v0.1|scripted|new_user|3|loss|loss|
+|session-05|v0.1|strategy-bot|returning_user|9|boundary|boundary|
+|session-06|v0.2|strategy-bot|new_user|6|high-score|high-score|
+|session-07|v0.2|scripted|payer|12|profit|profit|
+|session-08|v0.2|strategy-bot|returning_user|30|breakeven|breakeven|
+|session-09|v0.2|keyboard-agent|new_user|2|loss|loss|
+|session-10|v0.2|scripted|returning_user|3|boundary|boundary|
+|session-11|v0.3|strategy-bot|returning_user|3|high-score|high-score|
+|session-12|v0.3|keyboard-agent|payer|17|profit|boundary|
+|session-13|v0.3|scripted|new_user|6|breakeven|breakeven|
+|session-14|v0.3|strategy-bot|new_user|9|loss|loss|
+|session-15|v0.3|scripted|new_user|7|boundary|profit|
