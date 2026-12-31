@@ -58,6 +58,9 @@ if (allDecoded) {
 const sizeMiB = statSync(webm).size / 1048576;
 const checks = {
   markersDecoded: { pass: allDecoded, decoded },
+  videoOffsetMatch: { headerMs: records[0]?.videoOffsetMs ?? null, decodedStartMs: decoded[0]?.videoMs ?? null,
+    driftMs: allDecoded && typeof records[0]?.videoOffsetMs === 'number' ? Math.abs(decoded[0].videoMs - records[0].videoOffsetMs) : null,
+    pass: allDecoded && typeof records[0]?.videoOffsetMs === 'number' && Math.abs(decoded[0].videoMs - records[0].videoOffsetMs) <= 200 },
   totalDrift: { ms: totalDriftMs, gate: 200, pass: totalDriftMs !== null && totalDriftMs <= 200 },
   markers: { source: 'decoded-from-webm-frames', items: markerDrift,
     pass: !!markerDrift && markerDrift.every(m => m.driftMs <= 200) },

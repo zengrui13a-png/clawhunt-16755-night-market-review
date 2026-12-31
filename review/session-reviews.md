@@ -16,6 +16,10 @@ Commits: v0.1 dbd79e4, v0.2 9067ee3, v0.3 fa97e6d.
 | pay points | 1 | 1 | 1 | expansion bought tick 0 (session-07), payback weak; paywall session-15 |
 | ad slot | 0 | 0 | 2 | BUG-004 stacking v0.1/v0.2; v0.3 guard + reward 18 (session-11) |
 | tutorial | 1 | 1 | 1 | 3 locked steps complete by ~tick 46-92 in new_user sessions |
+| agent credibility | 1 | 1 | 1 | deterministic/keyboard agents labelled non-human; tutorial speed is agent, not human |
+| locatability | 2 | 2 | 2 | claims anchored to version/session/tick/keyframe/commit |
+| price elasticity | 0 | 1 | 1 | walkaway x10 session-01, x24 session-06; premium still dominant v0.3 |
+| promo ROI | 0 | 0 | 1 | promo median net 57/41/114 by version (balance-analysis.md) |
 | technical stability | 2 | 2 | 2 | drift <=200 ms gate, replay exact (logs/alignment-check.json) |
 
 Launch gate judgement: v0.1 No-Go (ad exploit + immortal queue head +

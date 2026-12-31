@@ -30,4 +30,5 @@ which is itself a review finding (no earn-back path for non-payers).
 | serve ticks | 105 | 96 | 96 |
 | promo cost | 20 | 20 | 15 |
 | ad reward | 15 | 15 | 18 |
+| price elasticity (>12) | 0.12 | 0.18 | 0.18 |
 Other tabulated values unchanged across versions unless config JSON says otherwise.

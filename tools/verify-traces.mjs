@@ -116,7 +116,8 @@ for (const id of expected) {
   sessionDetails.push(detail);
   const kfDir = join(root, 'traces', 'keyframes');
   const kfs = existsSync(kfDir) ? readdirSync(kfDir).filter(f => f.startsWith(id + '-tick') && f.endsWith('.png')) : [];
-  check(`${id} keyframes >=3`, kfs.length >= 3, kfs.join(', ') || 'none');
+  const manifestKfsOk = Array.isArray(slot?.keyframes) && slot.keyframes.length >= 3 && slot.keyframes.every(p => existsSync(join(root, p)));
+  check(`${id} keyframes >=3 & manifest paths exist`, kfs.length >= 3 && manifestKfsOk, kfs.join(', ') || 'none');
   detail.keyframes = kfs;
   const vsim = loadTaggedSim(header.gameVersion);
   if (!vsim) {

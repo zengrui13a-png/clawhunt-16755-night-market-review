@@ -22,8 +22,8 @@ conversion, ARPDAU or D1 retention measurements.
   a balanced player (maxStock well under 20), so the purchase is
   insurance, not power; same-seed shopper-vs-balanced net gap is small
   (balance-analysis.md). Pay point is mistimed — it fires before the
-  stock-out pain it solves. P2: surface the offer at first
-  a restock_full event (proposed) / stock-out, and give decor a visible effect (patience
+  stock-out pain it solves. P2: surface the offer at the first
+  restock_full event (proposed) / stock-out, and give decor a visible effect (patience
   +60 is invisible on screen).
 - Returning user (05/08/10/11): return gift (+40 coins, +6 stock,
   claimed tick 0) roughly cancels a discount strategy's margin loss

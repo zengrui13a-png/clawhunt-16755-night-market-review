@@ -23,7 +23,8 @@ JSONL record types:
   ad_click, ad_reward, ad_cooldown, shop_view, shop_purchase,
   shop_paywall, tutorial_step, tutorial_complete,
   return_gift_claimed, daily_goal_complete, end. This is the complete
-  event set in the 15 formal traces.
+  event set occurring in the 15 formal traces; the sim can also emit
+  tutorial_lock and serve_blocked_ad (unit-tested, absent from traces).
 - `snapshot` every 60 ticks: coins/stock/queue/served/lost/rep/gems.
 - `result`: label, netProfit, coins, served, lost, revenue, adViews,
   adRewards, promos, shopPurchases, paywalls, maxQueue, maxStock,

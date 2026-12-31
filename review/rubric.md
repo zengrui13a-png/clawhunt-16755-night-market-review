@@ -10,7 +10,7 @@ Commercialisation special:
 |---|---|---|
 | retention hooks | streak/rep/daily-goal/return-gift drive another session (in-session proxies only; cross-day labelled inference) | daily_goal_complete tick, streak distribution |
 | pay points | coin/gem sources vs sinks, expansion payback, paywall timing vs pain point | shop_view/purchase/paywall events, capacity use |
-| ad slot | timing x reward x disruption: watch lock opportunity cost vs +15 (v0.1/v0.2) / +18 (v0.3), queue length at impression | ad_impression queue field, serve_fail during ad watch, ad_reward/revenue |
+| ad slot | timing x reward x disruption: watch lock opportunity cost vs +15 (v0.1/v0.2) / +18 (v0.3), queue length at impression | ad_impression queue field, serve_blocked_ad during ad watch (serve_fail = unqueued/out-of-stock), ad_reward/revenue |
 | tutorial | steps, lock friction, time-to-first-serve (TTFV), first frustration point | tutorial_step ticks, firstServeTick/firstLostTick |
 | price elasticity | premium margin vs walkaways/lost | walkaway_price count, premium vs balanced net |
 | promo ROI | 20 coins (v0.1/v0.2) / 15 (v0.3) for 3 customers vs realised margin | promo events, served/revenue delta |
