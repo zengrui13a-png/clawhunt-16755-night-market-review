@@ -39,7 +39,7 @@ occur in every version; modes 6 strategy-bot / 6 scripted /
 3 keyboard-agent; profiles new_user/payer/returning_user all covered.
 Measured max marker drift 150 ms (gate <=200 ms), sessions
 2.28-2.76 MiB (gate <=6 MiB), `npm run verify:traces` PASS
-(121 pass) + bug-checks PASS (8/8), exit 0
+(136 pass) + bug-checks PASS (7/7), exit 0
 (logs/verify-traces-final.log, logs/alignment-check.json).
 
 ## Layout

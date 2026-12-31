@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-31T01:25:30.253Z",
+  "generatedAt": "2026-12-31T06:05:02.966Z",
   "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
   "ffprobe": "ffprobe version 9.1 Copyright (c) 2007-2026 the FFmpeg developers",
   "gate": "total+marker drift <=200ms decoded from WebM frames, 960x540, <=6MiB",
   "note": "per-session marker drift measured by tools/check-drift.mjs decoding the white/magenta/cyan sync flashes from the WebM frames (20fps, 50ms resolution), relative to match-start; replayMatch = recorded inputs replayed through the tagged sim reproduce result label/net/served/lost; videos recorded from the PlayCanvas entry game/index.html",
-  "passes": 121,
+  "passes": 136,
   "failures": 0,
   "versions": {
     "v0.1": 5,
@@ -51,7 +51,7 @@
     "walkaway_price": 34,
     "restock": 167,
     "daily_goal_complete": 14,
-    "lost_patience": 119,
+    "lost_patience": 120,
     "end": 15,
     "tutorial_step": 21,
     "promo": 11,

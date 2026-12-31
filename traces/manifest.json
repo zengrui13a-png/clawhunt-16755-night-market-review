@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "note": "targetLabel is the coverage slot aimed for; actualLabel is measured from the recorded result. session-12 (keyboard-agent) landed boundary instead of profit and session-15 was re-aimed to profit, so all five actual labels occur in every version.",
+  "note": "targetLabel is the coverage slot aimed for; actualLabel is measured. session-12 (target profit) landed boundary and session-15 (target boundary) landed profit, so all five actual labels occur in every version; target slots unchanged.",
   "slots": [
     {
       "session": "session-01",

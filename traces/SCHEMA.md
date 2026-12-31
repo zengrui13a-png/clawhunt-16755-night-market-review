@@ -8,7 +8,7 @@ PlayCanvas entry `game/index.html`) + `<id>.jsonl` on one unified clock:
 JSONL record types:
 - `header`: schemaVersion, sessionId, gameVersion, gitCommit, configHash,
   seed, tickRate=60, mode (strategy-bot|scripted|keyboard-agent),
-  strategy, profile (new_user|payer|returning_user), videoFile, renderer.
+  strategy, profile (new_user|payer|returning_user), videoFile, videoOffsetMs (measured match-start video ms), videoTailPaddingMs, renderer, note.
   Strategy agents are deterministic bots; keyboard-agent is an agent
   driving real key events. Neither is a human player.
 - `sync` x3: match-start (tick 0, white flash), midpoint (tick 1800,
@@ -18,10 +18,12 @@ JSONL record types:
   applied action. Replaying header seed+profile+inputs through the
   tagged sim reproduces the result exactly (verify:traces checks this).
 - `event`: sim events incl. commercialisation funnel — spawn, serve,
-  restock, price, promo, lost_patience, walkaway_price, ad_impression,
+  restock, price, promo, lost_patience (n = customers lost that tick;
+  funnel counts sum n), walkaway_price, serve_fail, ad_impression,
   ad_click, ad_reward, ad_cooldown, shop_view, shop_purchase,
-  shop_paywall, tutorial_step, tutorial_lock, tutorial_complete,
-  return_gift_claimed, daily_goal_complete, end.
+  shop_paywall, tutorial_step, tutorial_complete,
+  return_gift_claimed, daily_goal_complete, end. This is the complete
+  event set in the 15 formal traces.
 - `snapshot` every 60 ticks: coins/stock/queue/served/lost/rep/gems.
 - `result`: label, netProfit, coins, served, lost, revenue, adViews,
   adRewards, promos, shopPurchases, paywalls, maxQueue, maxStock,

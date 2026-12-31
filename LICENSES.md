@@ -20,9 +20,10 @@ Third-party components (original licences still apply; not transferred):
 | Playwright | 1.66.1 | recording/verification tooling (devDependency, lockfile-pinned) | https://playwright.dev | Apache-2.0 |
 
 No paid assets, no third-party images/fonts/audio; graphics are
-procedural PlayCanvas primitives, fonts are the system stack. Runtime
-environment (Node >= 20, ffmpeg/ffprobe, Chromium via Playwright,
-python3 for the static server) is declared in README and not bundled.
-Each bundled component must keep its copyright/licence text (and NOTICE
-for Apache-2.0 where present) in the repository. See also
+procedural PlayCanvas primitives, fonts are the system stack. Runtime environment (not bundled, licences declared here): Node >=20
+(MIT), ffmpeg/ffprobe (LGPL-2.1-or-later / GPL depending on build;
+used as external CLI for drift decode), Chromium via Playwright
+(BSD-3-Clause and components), python3 static server (PSF-2.0).
+Playwright integrity is pinned by package-lock.json. Bundled
+components keep their copyright/licence text in this repository. See also
 THIRD_PARTY_LICENSES.md.

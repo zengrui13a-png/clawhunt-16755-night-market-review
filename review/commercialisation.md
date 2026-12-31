@@ -23,14 +23,14 @@ conversion, ARPDAU or D1 retention measurements.
   insurance, not power; same-seed shopper-vs-balanced net gap is small
   (balance-analysis.md). Pay point is mistimed — it fires before the
   stock-out pain it solves. P2: surface the offer at first
-  restock_full / stock-out, and give decor a visible effect (patience
+  a restock_full event (proposed) / stock-out, and give decor a visible effect (patience
   +60 is invisible on screen).
 - Returning user (05/08/10/11): return gift (+40 coins, +6 stock,
   claimed tick 0) roughly cancels a discount strategy's margin loss
   (session-08 breakeven -1) and lifts adwatcher to high-score
   (session-11). It is generous relative to a 60 s economy (40 coins =
   ~40% of new-user start). Daily goal (serve 20) completes around
-  tick 2053-2281; after that the streak counter is the only hook.
+  tick 1526-2310; after that the streak counter is the only hook.
   Cross-day streak value cannot be validated in-session — labelled
   inference, not measured retention.
 

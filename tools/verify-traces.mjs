@@ -87,7 +87,7 @@ for (const id of expected) {
   profiles[header.profile] = (profiles[header.profile] || 0) + 1;
   (labelsByVersion[header.gameVersion] ||= {})[result.label] =
     ((labelsByVersion[header.gameVersion] || {})[result.label] || 0) + 1;
-  for (const r of recs) if (r.type === 'event') funnel[r.event] = (funnel[r.event] || 0) + 1;
+  for (const r of recs) if (r.type === 'event') funnel[r.event] = (funnel[r.event] || 0) + (r.event==='lost_patience' ? (r.n||1) : 1);
   const slot = manifest?.slots.find(s => s.session === id);
   check(`${id} manifest slot matches header/result`, !!slot && slot.version === header.gameVersion &&
     slot.mode === header.mode && slot.profile === header.profile &&

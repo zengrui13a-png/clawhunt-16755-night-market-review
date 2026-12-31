@@ -12,10 +12,10 @@ Commits: v0.1 dbd79e4, v0.2 9067ee3, v0.3 fa97e6d.
 | input response | 2 | 2 | 2 | decision cadence 250-600 ms, serve busy state on HUD |
 | management tension | 1 | 2 | 2 | v0.1 queue head immortal (BUG-002) masked pressure; v0.2 lost rate real |
 | numeric balance | 0 | 1 | 1 | premium dominant v0.1; discount still loss-leaning v0.3 |
-| retention hooks | 1 | 1 | 1 | daily goal completes ~tick 1500-2300, then no next hook in-session |
+| retention hooks | 1 | 1 | 1 | daily goal completes tick 1526-2310, then no next hook in-session |
 | pay points | 1 | 1 | 1 | expansion bought tick 0 (session-07), payback weak; paywall session-15 |
 | ad slot | 0 | 0 | 2 | BUG-004 stacking v0.1/v0.2; v0.3 guard + reward 18 (session-11) |
-| tutorial | 2 | 2 | 2 | 3 locked steps complete by ~tick 46-92 in new_user sessions |
+| tutorial | 1 | 1 | 1 | 3 locked steps complete by ~tick 46-92 in new_user sessions |
 | technical stability | 2 | 2 | 2 | drift <=200 ms gate, replay exact (logs/alignment-check.json) |
 
 Launch gate judgement: v0.1 No-Go (ad exploit + immortal queue head +
@@ -50,7 +50,7 @@ margin. Shop scene (07 purchase, 15 paywall) triggers at tick 0 before
 any pain point exists, so the paywall reads as a wall, not an offer.
 Ad scene (05 exploit, 11 clean) is the clearest before/after in the
 package. End-of-session scene: daily goal completes mid-session
-(tick ~1500-2300) and nothing replaces it, so the last third has no
+tick 1526-2310 and nothing replaces it, so the last third has no
 retention pull beyond streak.
 
 
@@ -72,3 +72,20 @@ retention pull beyond streak.
 |session-13|v0.3|scripted|new_user|6|breakeven|breakeven|
 |session-14|v0.3|strategy-bot|new_user|9|loss|loss|
 |session-15|v0.3|scripted|new_user|7|boundary|profit|
+
+Keyframe anchors (first/mid/end neighbourhood, full list in manifest):
+- session-01 v0.1 commit dbd79e4: session-01-tick1767.png, session-01-tick2292.png, session-01-tick3540.png, session-01-tick60.png
+- session-02 v0.1 commit dbd79e4: session-02-tick109.png, session-02-tick1776.png, session-02-tick3546.png, session-02-tick60.png
+- session-03 v0.1 commit dbd79e4: session-03-tick1776.png, session-03-tick2328.png, session-03-tick3546.png, session-03-tick60.png
+- session-04 v0.1 commit dbd79e4: session-04-tick1773.png, session-04-tick3543.png, session-04-tick60.png, session-04-tick78.png
+- session-05 v0.1 commit dbd79e4: session-05-tick1776.png, session-05-tick18.png, session-05-tick3546.png, session-05-tick60.png
+- session-06 v0.2 commit 9067ee3: session-06-tick1776.png, session-06-tick3546.png, session-06-tick60.png, session-06-tick67.png
+- session-07 v0.2 commit 9067ee3: session-07-tick1776.png, session-07-tick18.png, session-07-tick3546.png, session-07-tick60.png
+- session-08 v0.2 commit 9067ee3: session-08-tick1776.png, session-08-tick18.png, session-08-tick3546.png, session-08-tick60.png
+- session-09 v0.2 commit 9067ee3: session-09-tick110.png, session-09-tick1767.png, session-09-tick3540.png, session-09-tick60.png
+- session-10 v0.2 commit 9067ee3: session-10-tick1776.png, session-10-tick18.png, session-10-tick3543.png, session-10-tick60.png
+- session-11 v0.3 commit fa97e6d: session-11-tick1779.png, session-11-tick18.png, session-11-tick3546.png, session-11-tick60.png
+- session-12 v0.3 commit fa97e6d: session-12-tick1779.png, session-12-tick2064.png, session-12-tick3546.png, session-12-tick60.png
+- session-13 v0.3 commit fa97e6d: session-13-tick1776.png, session-13-tick3546.png, session-13-tick60.png, session-13-tick78.png
+- session-14 v0.3 commit fa97e6d: session-14-tick1773.png, session-14-tick3549.png, session-14-tick60.png, session-14-tick64.png
+- session-15 v0.3 commit fa97e6d: session-15-tick1776.png, session-15-tick3546.png, session-15-tick60.png, session-15-tick78.png
