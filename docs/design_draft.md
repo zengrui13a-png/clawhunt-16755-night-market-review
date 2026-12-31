@@ -29,7 +29,7 @@ pricing trades volume for margin.
   reviewed from data.
 - Tutorial (new_user): 3 locked steps (restock -> serve -> promo/ad),
   other actions rejected with `tutorial_lock`; completion pays 10 coins.
-- Retention loop: daily goal (serve 15/20) pays 25 coins once;
+- Retention loop: daily goal (serve 15 new_user / 20 payer, returning_user) pays 25 coins once;
   returning_user starts with a claimable return gift (+40 coins, +6
   stock) and a 3-day streak; streak/rep are the in-session proxies.
   Cross-day retention cannot be measured in 60 s sessions and the

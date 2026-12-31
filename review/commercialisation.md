@@ -29,7 +29,7 @@ conversion, ARPDAU or D1 retention measurements.
   claimed tick 0) roughly cancels a discount strategy's margin loss
   (session-08 breakeven -1) and lifts adwatcher to high-score
   (session-11). It is generous relative to a 60 s economy (40 coins =
-  ~40% of new-user start). Daily goal (serve 20) completes around
+  ~40% of new-user start). Daily goal (serve 15 new_user / 20 others) completes around
   tick 1526-2310; after that the streak counter is the only hook.
   Cross-day streak value cannot be validated in-session — labelled
   inference, not measured retention.

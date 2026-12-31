@@ -34,6 +34,9 @@ Status: complete 15-session set recorded 2026-12-31 from the PlayCanvas
 entry. Real linear version chain, tags never moved: v0.1 dbd79e4
 (prototype, 4 genuine bugs), v0.2 9067ee3 (queue-head patience fix +
 balance), v0.3 fa97e6d (bundle/restock/ad fixes + commercial tuning).
+HEAD adds post-v0.3 review hardening fixes (see CHANGELOG.md); formal
+traces and bug dual assertions replay against the immutable
+v0.1/v0.2/v0.3 tags.
 All five outcome labels (profit/loss/breakeven/high-score/boundary)
 occur in every version; modes 6 strategy-bot / 6 scripted /
 3 keyboard-agent; profiles new_user/payer/returning_user all covered.

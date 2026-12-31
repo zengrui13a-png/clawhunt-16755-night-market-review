@@ -15,7 +15,7 @@
 | expansion (sim IAP) | 60 gems -> +12 capacity | payer starts with 120 gems |
 | decor (sim IAP) | 30 gems -> +10 rep, +60 patience | |
 | tutorial reward | 10 coins | new_user only |
-| daily goal | serve 15/20 -> 25 coins | once per session |
+| daily goal | serve 15 (new_user) / 20 (payer, returning) -> 25 coins | once per session |
 | return gift | +40 coins, +6 stock | returning_user, claimable |
 | streak bonus | streak>=8 -> +20% charge | retention/skill lever |
 

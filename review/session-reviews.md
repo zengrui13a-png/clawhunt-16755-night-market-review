@@ -45,7 +45,7 @@ simulated-monetisation judgement, not a real-store launch decision.
 | 12 | v0.3 | keyboard/balanced/payer s17 | boundary | 184 | 34/10 | keyboard poll delay pushed queue to 8 (target profit, actual boundary) |
 | 13 | v0.3 | scripted/discount/new s6 | breakeven | 8 | 30/9 | bundle fix lifts discount from loss to breakeven band |
 | 14 | v0.3 | strategy/discount/new s9 | loss | -39 | 33/6 | same profile as 13, seed variance decides the band |
-| 15 | v0.3 | scripted/shopper/new s7 | profit | 118 | 30/9 | shop_paywall (0 gems) + tutorial; profit without paying |
+| 15 | v0.3 | scripted/shopper/new s7 | profit | 118 | 30/9 | shop_paywall (0 gems) + tutorial; profit without paying; target boundary slot, actual profit (boundary covered by session-12) |
 
 Per-scene notes: tutorial scene (new_user sessions 02/04/06/09/13/14/15)
 completes in under 2 s of sim time for agents — too fast to teach a
