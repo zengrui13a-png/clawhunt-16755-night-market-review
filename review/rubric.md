@@ -1,0 +1,19 @@
+# Review rubric (0/1/2 per item, evidence = session/tick/keyframe)
+
+General: rule readability, input response, management tension
+(queue/stock-out trade-offs), numeric balance (price/restock/promo),
+agent credibility, technical stability (drift/replay), locatability
+(version/scene/tick on every claim).
+
+Commercialisation special:
+| dimension | what is checked | evidence |
+|---|---|---|
+| retention hooks | streak/rep/daily-goal/return-gift drive another session (in-session proxies only; cross-day labelled inference) | daily_goal_complete tick, streak distribution |
+| pay points | coin/gem sources vs sinks, expansion payback, paywall timing vs pain point | shop_view/purchase/paywall events, capacity use |
+| ad slot | timing x reward x disruption: watch lock opportunity cost vs +15, queue length at impression | ad_impression queue field, serve_blocked_ad, ad_reward/revenue |
+| tutorial | steps, lock friction, time-to-first-serve (TTFV), first frustration point | tutorial_step/lock ticks, firstServeTick/firstLostTick |
+| price elasticity | premium margin vs walkaways/lost | walkaway_price count, premium vs balanced net |
+| promo ROI | 20 coins for 3 customers vs realised margin | promo events, served/revenue delta |
+
+0 = not met, 1 = partial, 2 = clearly met. 15 sessions support
+qualitative conclusions; they do not prove retention or payer rates.

@@ -1,0 +1,24 @@
+# Economy / 数值表 (v0.1 values; per-version config in game/config/)
+
+| parameter | v0.1 | meaning |
+|---|---|---|
+| session | 3600 ticks @60Hz = 60 s | one shift |
+| spawn | every 90 ticks | ~40 arrivals/session before walkaways |
+| want | 1-3 items | bundle at 3 |
+| patience | 420±150 ticks | 4.5-9.5 s |
+| serve time | 105 ticks | 1.75 s busy per serve |
+| price / cost | 10 / 7 coins | margin 3/item at default price |
+| bundle | 3 items -20% | intended charge 24 at price 10 |
+| restock | 5 items = 35 coins | capacity 20 (32 after expansion) |
+| promo | 20 coins -> 3 customers | expected margin ~18 at default price: slightly negative, streak/rep dependent |
+| rewarded ad (sim) | +15 coins, 3 s watch lock, 20 s cooldown | ~2 serves of opportunity cost |
+| expansion (sim IAP) | 60 gems -> +12 capacity | payer starts with 120 gems |
+| decor (sim IAP) | 30 gems -> +10 rep, +60 patience | |
+| tutorial reward | 10 coins | new_user only |
+| daily goal | serve 15/20 -> 25 coins | once per session |
+| return gift | +40 coins, +6 stock | returning_user, claimable |
+| streak bonus | streak>=8 -> +20% charge | retention/skill lever |
+
+Sources: serve revenue, ad reward, tutorial/daily/return grants.
+Sinks: restock, promo. Gems only sink (shop); no gem source in-session,
+which is itself a review finding (no earn-back path for non-payers).

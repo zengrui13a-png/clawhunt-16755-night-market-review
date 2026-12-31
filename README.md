@@ -1,0 +1,67 @@
+# 《夜市上线评审》Night Market Launch Review — #16755 playtest-review package
+
+Commercialisation-launch playtest review: an original shop-management
+game (simulated shop/IAP, rewarded-ad slot with funnel events, tutorial,
+retention loop, economy table) evolved v0.1 -> v0.2 -> v0.3, with 15
+aligned recorded sessions, per-version/per-scene scored review, three
+player-profile evaluations, a commercialisation special review, and
+structured bug reports. All monetisation is simulated; no real payment,
+ad SDK, account, or user data. Strategy/keyboard agents are not humans
+and are labelled as such in every trace header.
+
+## One-command acceptance check
+Prerequisites: Node >= 20, `ffmpeg` + `ffprobe` on PATH, python3 for
+`npm run serve`, full `git clone` (tags/history required for cross-tag
+replay; shallow clones and ZIP downloads do not work).
+
+```
+npm ci                  # @playwright/test 1.66.1 exact, lockfile-pinned
+npm run verify:traces   # trace gate + bug dual assertions, exit 0 only if all pass
+npm test                # sim unit tests
+npm run serve           # then open http://localhost:8000/game/index.html
+node tools/bug-replay.mjs v0.1 42 balanced new_user
+node tools/balance-stats.mjs 20
+```
+
+Playable offline (zero external requests): the PlayCanvas 2.25.0 entry
+`game/index.html` is both the buyer-facing game and the formal recording
+entry — the 15 WebM traces were recorded from this exact page.
+Params: `?seed=N&profile=new_user|payer|returning_user&mode=strategy-bot|scripted|keyboard-agent&strategy=balanced`.
+Keyboard: S serve, R restock, A simulated ad, P promo, B buy expansion,
+G claim return gift, 1/2/3 price 7/10/15.
+
+## Layout
+- `game/` — `src/sim.js` deterministic 60 Hz pure-logic sim (zero
+  behaviour switches; bugs are real per-tag code), `index.html`
+  PlayCanvas entry + HUD/commercial popups + sync markers,
+  `config/v0.1|v0.2|v0.3.json`.
+- `docs/` — `design_draft.md`, `economy.md`; `CHANGELOG.md` per version.
+- `traces/` — formal `session-01..15.webm/.jsonl`, `keyframes/*.png`,
+  `manifest.json`, `SCHEMA.md` (five outcome labels, thresholds).
+- `review/` — rubric, session reviews with per-version/per-scene score
+  matrix, three-profile evaluation, commercialisation special,
+  balance analysis, bug-001..004.
+- `tools/` — `record.mjs` (Playwright recordVideo of the PlayCanvas
+  entry), `check-drift.mjs` (visual marker decode from WebM frames),
+  `verify-traces.mjs`, `bug-checks.mjs` (dual assertions across tags),
+  `bug-replay.mjs`, `balance-stats.mjs`.
+- `logs/` — verification evidence incl. `alignment-check.json`.
+
+## Alignment definition (two layers, no overclaim)
+Logical: JSONL input/event/snapshot share the sim tick clock; the HUD
+shows the same tick. Recording: WebM wall-clock vs JSONL sync markers
+(white/magenta/cyan full-screen flashes) decoded from actual video
+frames; gate total and per-marker drift <= 200 ms, 960x540, <= 6 MiB
+per session. Bounded sync error, not literal zero frame offset.
+
+## Supply volume （可供量）
+This order: 1 set. Follow-on capacity: 3-4 sets/month of the same
+specification, reusing the sim/trace/verify pipeline. Includes 2 rounds
+of defect revision.
+
+## Licence / provenance
+Original work MIT (LICENSE), granted for AI training/evaluation,
+rewriting and redistribution per platform terms. Third-party:
+PlayCanvas 2.25.0 MIT (vendored, hash in LICENSES.md), Playwright
+1.66.1 Apache-2.0 (dev tooling). See LICENSES.md /
+THIRD_PARTY_LICENSES.md.
