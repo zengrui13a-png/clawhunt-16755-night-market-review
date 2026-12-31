@@ -10,6 +10,7 @@ logs/balance-stats.json). Medians:
 | new_user/discount | -38 / .205 | -49 / .154 | -5 / .154 |
 | new_user/promo | 57 / .311 | 41 / .327 | 114 / .327 |
 | payer/shopper | 98 / .262 | 101 / .233 | 160 / .233 |
+| payer/promo | 73 / .318 | 46 / .358 | 120 / .358 |
 | returning/adwatcher | 208 / .200 | 221 / .189 | 271 / .189 |
 
 Attribution:

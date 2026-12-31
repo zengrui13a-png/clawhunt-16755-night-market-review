@@ -1,5 +1,13 @@
 # Review rubric (0/1/2 per item, evidence = session/tick/keyframe)
 
+Scoring thresholds: 2 = clearly met with trace/log evidence and no open
+P2 on that dimension; 1 = partially met, or met with an open P2 / negative
+direct ROI / unit-test-only evidence; 0 = not met or exploit/broken in
+traces. Dimensions scored from unit tests only (serve_blocked_ad,
+tutorial_lock: 0 occurrences in formal traces) are capped at 1 for the
+trace-evidence claim. Go/No-Go in CHANGELOG is a simulated-soft-launch
+judgement, not a real-store launch decision.
+
 General: rule readability, input response, management tension
 (queue/stock-out trade-offs), numeric balance (price/restock/promo),
 agent credibility, technical stability (drift/replay), locatability

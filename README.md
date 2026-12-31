@@ -1,5 +1,9 @@
 # 《夜市上线评审》Night Market Launch Review — Order #07743 (Task #16755) playtest-review package
 
+**全部 15 局与三画像评价均由确定性策略/脚本/键盘 Agent 生成，非真人试玩；商业化（商城/内购/广告/留存）均为 60 秒压缩沙盒模拟，非真实线上项目数据。正式三版以 tag v0.1/v0.2/v0.3 为准，HEAD 含评审后防御修补（见 Status）。session-12 目标 profit 实际 boundary、session-15 目标 boundary 实际 profit，两局目标/实际互换已在 manifest 标注，每版实际五类终局仍全覆盖。**
+
+验收对照：1 材料+结构格式说明→本 README + traces/SCHEMA.md + review/SCHEMA.md；2 工程可运行/轨迹三要素对齐/评审定位版本场景→下方命令 + logs/alignment-check.json + review/；3 可供量→本单 1 套，后续每月 3-4 套（复用录制对齐验证链，每套独立玩法/数值/Bug 集）；4 来源授权→LICENSES.md。订单 #07743 为客户子项编号，Task #16755 为平台任务编号。
+
 Commercialisation-launch playtest review: an original shop-management
 game (simulated shop/IAP, rewarded-ad slot with funnel events, tutorial,
 retention loop, economy table) evolved v0.1 -> v0.2 -> v0.3, with 15

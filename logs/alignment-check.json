@@ -1,5 +1,12 @@
 {
-  "generatedAt": "2026-12-31T06:28:59.593Z",
+  "generatedAt": "2026-12-31T14:23:08.678Z",
+  "gitHead": "0f2317dbfae4831079f6529e4c0bc8b06af8a0d9",
+  "gitTags": {
+    "v0.1": "dbd79e4ae73de6d13f38ff87f7b9109a730805c0",
+    "v0.2": "9067ee319244556f34a3a2fa08c21e897cecbec8",
+    "v0.3": "fa97e6dd4451edcdf4dd21a216aa6f9c9557af34"
+  },
+  "node": "v24.22.1",
   "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
   "ffprobe": "ffprobe version 9.1 Copyright (c) 2007-2026 the FFmpeg developers",
   "gate": "total+marker drift <=200ms decoded from WebM frames, 960x540, <=6MiB",

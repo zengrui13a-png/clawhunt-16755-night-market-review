@@ -161,7 +161,7 @@ const missingRefs=[...expected.filter(id=>!reviewCorpus.includes(id)),...['v0.1'
 check('review files & version/session/bug refs present', reviewFiles.length>=5 && missingRefs.length===0, missingRefs.length?`missing ${missingRefs.join(',')}`:reviewFiles.join(', '));
 if (process.env.WRITE_ALIGNMENT_LOG==='1') { mkdirSync(join(root, 'logs'), { recursive: true });
 writeFileSync(join(root, 'logs/alignment-check.json'), JSON.stringify({
-  generatedAt: new Date().toISOString(), ffmpeg: ffmpegVersion, ffprobe: ffprobeVersion,
+  generatedAt: new Date().toISOString(), gitHead: execFileSync('git',['rev-parse','HEAD'],{cwd:root}).toString().trim(), gitTags: Object.fromEntries(['v0.1','v0.2','v0.3'].map(t=>[t,execFileSync('git',['rev-parse',t],{cwd:root}).toString().trim()])), node: process.version, ffmpeg: ffmpegVersion, ffprobe: ffprobeVersion,
   gate: 'total+marker drift <=200ms decoded from WebM frames, 960x540, <=6MiB',
   note: 'per-session marker drift measured by tools/check-drift.mjs decoding the white/magenta/cyan sync flashes from the WebM frames (20fps, 50ms resolution), relative to match-start; replayMatch = recorded inputs replayed through the tagged sim reproduce result label/net/served/lost; videos recorded from the PlayCanvas entry game/index.html',
   passes, failures, versions, modes, profiles, labelsByVersion, funnel,
