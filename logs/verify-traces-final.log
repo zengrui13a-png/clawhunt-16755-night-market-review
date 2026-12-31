@@ -1,0 +1,135 @@
+
+> night-market-16755@0.3.0 verify:traces
+> node tools/verify-traces.mjs && node tools/bug-checks.mjs
+
+PASS ffmpeg+ffprobe available — ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers | ffprobe version 9.1 Copyright (c) 2007-2026 the FFmpeg developers
+PASS manifest 15 slots, five targetLabel slots per version — 15 slots
+PASS 15 formal sessions present (webm+jsonl) — all present
+PASS session-01 schema header/result/sync x3 — header=header result=result sync=3
+PASS session-01 seq/tick/tMs monotonic
+PASS session-01 header fields — version=v0.1 mode=strategy-bot profile=payer
+PASS session-01 manifest slot matches header/result — target=high-score actual=high-score
+PASS session-01 drift/size/resolution gate — exit=0
+PASS session-01 keyframes >=3 — session-01-tick1779.png, session-01-tick2292.png, session-01-tick3552.png, session-01-tick60.png
+PASS session-01 replay label/net/served/lost — replay=high-score/475/31/11 recorded=high-score/475/31/11 via tag v0.1
+PASS session-02 schema header/result/sync x3 — header=header result=result sync=3
+PASS session-02 seq/tick/tMs monotonic
+PASS session-02 header fields — version=v0.1 mode=keyboard-agent profile=new_user
+PASS session-02 manifest slot matches header/result — target=profit actual=profit
+PASS session-02 drift/size/resolution gate — exit=0
+PASS session-02 keyframes >=3 — session-02-tick109.png, session-02-tick1776.png, session-02-tick3546.png, session-02-tick60.png
+PASS session-02 replay label/net/served/lost — replay=profit/85/30/9 recorded=profit/85/30/9 via tag v0.1
+PASS session-03 schema header/result/sync x3 — header=header result=result sync=3
+PASS session-03 seq/tick/tMs monotonic
+PASS session-03 header fields — version=v0.1 mode=scripted profile=payer
+PASS session-03 manifest slot matches header/result — target=breakeven actual=breakeven
+PASS session-03 drift/size/resolution gate — exit=0
+PASS session-03 keyframes >=3 — session-03-tick1776.png, session-03-tick2328.png, session-03-tick3546.png, session-03-tick60.png
+PASS session-03 replay label/net/served/lost — replay=breakeven/11/30/10 recorded=breakeven/11/30/10 via tag v0.1
+PASS session-04 schema header/result/sync x3 — header=header result=result sync=3
+PASS session-04 seq/tick/tMs monotonic
+PASS session-04 header fields — version=v0.1 mode=scripted profile=new_user
+PASS session-04 manifest slot matches header/result — target=loss actual=loss
+PASS session-04 drift/size/resolution gate — exit=0
+PASS session-04 keyframes >=3 — session-04-tick1773.png, session-04-tick3543.png, session-04-tick60.png, session-04-tick78.png
+PASS session-04 replay label/net/served/lost — replay=loss/-54/30/9 recorded=loss/-54/30/9 via tag v0.1
+PASS session-05 schema header/result/sync x3 — header=header result=result sync=3
+PASS session-05 seq/tick/tMs monotonic
+PASS session-05 header fields — version=v0.1 mode=strategy-bot profile=returning_user
+PASS session-05 manifest slot matches header/result — target=boundary actual=boundary
+PASS session-05 drift/size/resolution gate — exit=0
+PASS session-05 keyframes >=3 — session-05-tick1776.png, session-05-tick18.png, session-05-tick3546.png, session-05-tick60.png
+PASS session-05 replay label/net/served/lost — replay=boundary/290/18/18 recorded=boundary/290/18/18 via tag v0.1
+PASS session-06 schema header/result/sync x3 — header=header result=result sync=3
+PASS session-06 seq/tick/tMs monotonic
+PASS session-06 header fields — version=v0.2 mode=strategy-bot profile=new_user
+PASS session-06 manifest slot matches header/result — target=high-score actual=high-score
+PASS session-06 drift/size/resolution gate — exit=0
+PASS session-06 keyframes >=3 — session-06-tick1776.png, session-06-tick3546.png, session-06-tick60.png, session-06-tick67.png
+PASS session-06 replay label/net/served/lost — replay=high-score/320/22/24 recorded=high-score/320/22/24 via tag v0.2
+PASS session-07 schema header/result/sync x3 — header=header result=result sync=3
+PASS session-07 seq/tick/tMs monotonic
+PASS session-07 header fields — version=v0.2 mode=scripted profile=payer
+PASS session-07 manifest slot matches header/result — target=profit actual=profit
+PASS session-07 drift/size/resolution gate — exit=0
+PASS session-07 keyframes >=3 — session-07-tick1776.png, session-07-tick18.png, session-07-tick3552.png, session-07-tick60.png
+PASS session-07 replay label/net/served/lost — replay=profit/115/30/9 recorded=profit/115/30/9 via tag v0.2
+PASS session-08 schema header/result/sync x3 — header=header result=result sync=3
+PASS session-08 seq/tick/tMs monotonic
+PASS session-08 header fields — version=v0.2 mode=strategy-bot profile=returning_user
+PASS session-08 manifest slot matches header/result — target=breakeven actual=breakeven
+PASS session-08 drift/size/resolution gate — exit=0
+PASS session-08 keyframes >=3 — session-08-tick1776.png, session-08-tick18.png, session-08-tick3546.png, session-08-tick60.png
+PASS session-08 replay label/net/served/lost — replay=breakeven/-1/33/3 recorded=breakeven/-1/33/3 via tag v0.2
+PASS session-09 schema header/result/sync x3 — header=header result=result sync=3
+PASS session-09 seq/tick/tMs monotonic
+PASS session-09 header fields — version=v0.2 mode=keyboard-agent profile=new_user
+PASS session-09 manifest slot matches header/result — target=loss actual=loss
+PASS session-09 drift/size/resolution gate — exit=0
+PASS session-09 keyframes >=3 — session-09-tick110.png, session-09-tick1767.png, session-09-tick3540.png, session-09-tick60.png
+PASS session-09 replay label/net/served/lost — replay=loss/-81/34/7 recorded=loss/-81/34/7 via tag v0.2
+PASS session-10 schema header/result/sync x3 — header=header result=result sync=3
+PASS session-10 seq/tick/tMs monotonic
+PASS session-10 header fields — version=v0.2 mode=scripted profile=returning_user
+PASS session-10 manifest slot matches header/result — target=boundary actual=boundary
+PASS session-10 drift/size/resolution gate — exit=0
+PASS session-10 keyframes >=3 — session-10-tick1776.png, session-10-tick18.png, session-10-tick3543.png, session-10-tick60.png
+PASS session-10 replay label/net/served/lost — replay=boundary/69/30/14 recorded=boundary/69/30/14 via tag v0.2
+PASS session-11 schema header/result/sync x3 — header=header result=result sync=3
+PASS session-11 seq/tick/tMs monotonic
+PASS session-11 header fields — version=v0.3 mode=strategy-bot profile=returning_user
+PASS session-11 manifest slot matches header/result — target=high-score actual=high-score
+PASS session-11 drift/size/resolution gate — exit=0
+PASS session-11 keyframes >=3 — session-11-tick1779.png, session-11-tick18.png, session-11-tick3546.png, session-11-tick60.png
+PASS session-11 replay label/net/served/lost — replay=high-score/299/30/6 recorded=high-score/299/30/6 via tag v0.3
+PASS session-12 schema header/result/sync x3 — header=header result=result sync=3
+PASS session-12 seq/tick/tMs monotonic
+PASS session-12 header fields — version=v0.3 mode=keyboard-agent profile=payer
+PASS session-12 manifest slot matches header/result — target=profit actual=boundary
+PASS session-12 drift/size/resolution gate — exit=0
+PASS session-12 keyframes >=3 — session-12-tick1779.png, session-12-tick2064.png, session-12-tick3546.png, session-12-tick60.png
+PASS session-12 replay label/net/served/lost — replay=boundary/184/34/10 recorded=boundary/184/34/10 via tag v0.3
+PASS session-13 schema header/result/sync x3 — header=header result=result sync=3
+PASS session-13 seq/tick/tMs monotonic
+PASS session-13 header fields — version=v0.3 mode=scripted profile=new_user
+PASS session-13 manifest slot matches header/result — target=breakeven actual=breakeven
+PASS session-13 drift/size/resolution gate — exit=0
+PASS session-13 keyframes >=3 — session-13-tick1776.png, session-13-tick3546.png, session-13-tick60.png, session-13-tick78.png
+PASS session-13 replay label/net/served/lost — replay=breakeven/8/30/9 recorded=breakeven/8/30/9 via tag v0.3
+PASS session-14 schema header/result/sync x3 — header=header result=result sync=3
+PASS session-14 seq/tick/tMs monotonic
+PASS session-14 header fields — version=v0.3 mode=strategy-bot profile=new_user
+PASS session-14 manifest slot matches header/result — target=loss actual=loss
+PASS session-14 drift/size/resolution gate — exit=0
+PASS session-14 keyframes >=3 — session-14-tick1773.png, session-14-tick3549.png, session-14-tick60.png, session-14-tick64.png
+PASS session-14 replay label/net/served/lost — replay=loss/-39/33/6 recorded=loss/-39/33/6 via tag v0.3
+PASS session-15 schema header/result/sync x3 — header=header result=result sync=3
+PASS session-15 seq/tick/tMs monotonic
+PASS session-15 header fields — version=v0.3 mode=scripted profile=new_user
+PASS session-15 manifest slot matches header/result — target=boundary actual=profit
+PASS session-15 drift/size/resolution gate — exit=0
+PASS session-15 keyframes >=3 — session-15-tick1776.png, session-15-tick3546.png, session-15-tick60.png, session-15-tick78.png
+PASS session-15 replay label/net/served/lost — replay=profit/118/30/9 recorded=profit/118/30/9 via tag v0.3
+PASS version distribution 5/5/5 — {"v0.1":5,"v0.2":5,"v0.3":5}
+PASS mode distribution (strategy-bot/scripted/keyboard-agent) — {"strategy-bot":6,"keyboard-agent":3,"scripted":6}
+PASS profile distribution (new_user/payer/returning_user) — {"payer":4,"new_user":7,"returning_user":4}
+PASS five actual outcome labels in every version — {"v0.1":{"high-score":1,"profit":1,"breakeven":1,"loss":1,"boundary":1},"v0.2":{"high-score":1,"profit":1,"breakeven":1,"loss":1,"boundary":1},"v0.3":{"high-score":1,"boundary":1,"breakeven":1,"loss":1,"profit":1}}
+PASS commercialisation funnel event present: ad_impression — count=12
+PASS commercialisation funnel event present: ad_reward — count=12
+PASS commercialisation funnel event present: shop_purchase — count=1
+PASS commercialisation funnel event present: shop_paywall — count=1
+PASS commercialisation funnel event present: tutorial_complete — count=7
+PASS commercialisation funnel event present: return_gift_claimed — count=4
+PASS commercialisation funnel event present: daily_goal_complete — count=14
+PASS commercialisation funnel event present: promo — count=11
+PASS review files present — SCHEMA.md, balance-analysis.md, bug-001.md, bug-002.md, bug-003.md, bug-004.md, commercialisation.md, rubric.md, session-reviews.md
+verify:traces PASS (121 pass, 0 fail)
+PASS bug-001 v0.2 bundle charge double-discounted (=19 of gross 30) — charge=19
+PASS bug-001 v0.3 bundle charge single discount (=24 of gross 30) — charge=24
+PASS bug-002 v0.1 head patience never decays — {"queue":6,"headPatience":404,"headMax":404,"lost":1}
+PASS bug-002 v0.2 head patience decays (head lost or aged) — {"queue":5,"headPatience":37,"headMax":457,"lost":2}
+PASS bug-003 v0.2 restock overflows capacity — {"stock":62,"capacity":20,"coins":650}
+PASS bug-003 v0.3 restock clamped, charged only accepted units — {"stock":20,"capacity":20,"coins":944}
+PASS bug-004 v0.2 ad rewards stack during watch (>=3) — {"adViews":9,"adRewards":9}
+PASS bug-004 v0.3 ad watch guard (exactly 1 reward) — {"adViews":1,"adRewards":1}
+bug-checks PASS (8/8)

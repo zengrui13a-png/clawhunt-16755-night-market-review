@@ -1,0 +1,54 @@
+# Per-version / per-scene session reviews
+
+Agents are deterministic strategy bots or a keyboard-driving agent, not
+humans; "player evaluation" below is the profile-agent's recorded
+experience, anchored [version | session | tick | keyframe | commit].
+Commits: v0.1 dbd79e4, v0.2 9067ee3, v0.3 fa97e6d.
+
+## Score matrix (0/1/2, rubric.md)
+| dimension | v0.1 | v0.2 | v0.3 | evidence |
+|---|---|---|---|---|
+| rule readability | 1 | 1 | 2 | HUD shows coins/stock/queue/price; bundle math invisible until BUG-001 |
+| input response | 2 | 2 | 2 | decision cadence 250-600 ms, serve busy state on HUD |
+| management tension | 1 | 2 | 2 | v0.1 queue head immortal (BUG-002) masked pressure; v0.2 lost rate real |
+| numeric balance | 0 | 1 | 1 | premium dominant v0.1; discount still loss-leaning v0.3 |
+| retention hooks | 1 | 1 | 1 | daily goal completes ~tick 1500-2300, then no next hook in-session |
+| pay points | 1 | 1 | 1 | expansion bought tick 0 (session-07), payback weak; paywall session-15 |
+| ad slot | 0 | 0 | 2 | BUG-004 stacking v0.1/v0.2; v0.3 guard + reward 18 (session-11) |
+| tutorial | 2 | 2 | 2 | 3 locked steps complete by ~tick 46-92 in new_user sessions |
+| technical stability | 2 | 2 | 2 | drift <=200 ms gate, replay exact (logs/alignment-check.json) |
+
+Launch gate judgement: v0.1 No-Go (ad exploit + immortal queue head +
+double discount distort every commercial metric) -> v0.2 Conditional
+Go (queue honest, commercial bugs remain) -> v0.3 Go for soft-launch
+simulation review, with P2 items in commercialisation.md. This is a
+simulated-monetisation judgement, not a real-store launch decision.
+
+## Sessions
+| session | ver | mode/strategy/profile | label | net | served/lost | key evidence |
+|---|---|---|---|---|---|---|
+| 01 | v0.1 | strategy/premium/payer s4 | high-score | 475 | 31/11 | walkaway_price x10 from tick 90; premium margin overwhelms elasticity |
+| 02 | v0.1 | keyboard/balanced/new s1 | profit | 85 | 30/9 | tutorial_complete tick 91, first lost tick 595 |
+| 03 | v0.1 | scripted/discount/payer s22 | breakeven | 11 | 30/10 | price 7 vs cost 7: volume without margin |
+| 04 | v0.1 | scripted/discount/new s3 | loss | -54 | 30/9 | tutorial done tick 60, discount economics still sink |
+| 05 | v0.1 | strategy/adspam/returning s9 | boundary | 290 | 18/18 | BUG-004: 9 ad rewards, queue hit 8, rep fell to 27 |
+| 06 | v0.2 | strategy/premium/new s6 | high-score | 320 | 22/24 | walkaway x24; elasticity bites but premium still wins |
+| 07 | v0.2 | scripted/shopper/payer s12 | profit | 115 | 30/9 | shop_purchase tick 0, capacity 20->32 |
+| 08 | v0.2 | strategy/discount/returning s30 | breakeven | -1 | 33/3 | return gift claimed tick 0 offsets discount margin |
+| 09 | v0.2 | keyboard/discount/new s2 | loss | -81 | 34/7 | highest served, still loss: price, not throughput, is the problem |
+| 10 | v0.2 | scripted/promo/returning s3 | boundary | 69 | 30/14 | promo x3 from tick 600, queue hit 8, lost 14 |
+| 11 | v0.3 | strategy/adwatcher/returning s3 | high-score | 299 | 30/6 | 3 clean ad rewards (guard works), gift tick 0 |
+| 12 | v0.3 | keyboard/balanced/payer s17 | boundary | 184 | 34/10 | keyboard poll delay pushed queue to 8 (target profit, actual boundary) |
+| 13 | v0.3 | scripted/discount/new s6 | breakeven | 8 | 30/9 | bundle fix lifts discount from loss to breakeven band |
+| 14 | v0.3 | strategy/discount/new s9 | loss | -39 | 33/6 | same profile as 13, seed variance decides the band |
+| 15 | v0.3 | scripted/shopper/new s7 | profit | 118 | 30/9 | shop_paywall (0 gems) + tutorial; profit without paying |
+
+Per-scene notes: tutorial scene (new_user sessions 02/04/06/09/13/14/15)
+completes in under 2 s of sim time for agents — too fast to teach a
+human, and step 3 forces a promo spend before the player understands
+margin. Shop scene (07 purchase, 15 paywall) triggers at tick 0 before
+any pain point exists, so the paywall reads as a wall, not an offer.
+Ad scene (05 exploit, 11 clean) is the clearest before/after in the
+package. End-of-session scene: daily goal completes mid-session
+(tick ~1500-2300) and nothing replaces it, so the last third has no
+retention pull beyond streak.

@@ -1,0 +1,93 @@
+{
+  "webm": "/home/hatch/workspace/clawhunt/work-16755/clawhunt-16755/traces/session-14.webm",
+  "jsonl": "/home/hatch/workspace/clawhunt/work-16755/clawhunt-16755/traces/session-14.jsonl",
+  "ffprobe": "ffprobe version 9.1 Copyright (c) 2007-2026 the FFmpeg developers",
+  "videoDurationMs": 62000,
+  "checks": {
+    "markersDecoded": {
+      "pass": true,
+      "decoded": [
+        {
+          "marker": "match-start",
+          "jsonlMs": 0,
+          "frame": 11,
+          "videoMs": 550
+        },
+        {
+          "marker": "midpoint",
+          "jsonlMs": 30000,
+          "frame": 612,
+          "videoMs": 30600
+        },
+        {
+          "marker": "match-end",
+          "jsonlMs": 60000,
+          "frame": 1214,
+          "videoMs": 60700
+        }
+      ]
+    },
+    "totalDrift": {
+      "ms": 150,
+      "gate": 200,
+      "pass": true
+    },
+    "markers": {
+      "source": "decoded-from-webm-frames",
+      "items": [
+        {
+          "marker": "match-start",
+          "jsonlMs": 0,
+          "videoMs": 550,
+          "driftMs": 0
+        },
+        {
+          "marker": "midpoint",
+          "jsonlMs": 30000,
+          "videoMs": 30600,
+          "driftMs": 50
+        },
+        {
+          "marker": "match-end",
+          "jsonlMs": 60000,
+          "videoMs": 60700,
+          "driftMs": 150
+        }
+      ],
+      "pass": true
+    },
+    "size": {
+      "miB": 2.594,
+      "gateMiB": 6,
+      "pass": true
+    },
+    "resolution": {
+      "w": 960,
+      "h": 540,
+      "pass": true
+    }
+  }
+}
+{
+  "ok": true,
+  "sessionId": "session-14",
+  "seed": 9,
+  "mode": "strategy-bot",
+  "strategy": "discount",
+  "profile": "new_user",
+  "gameVersion": "v0.3",
+  "gitCommit": "fa97e6d",
+  "records": 219,
+  "label": "loss",
+  "netProfit": -39,
+  "served": 33,
+  "lost": 6,
+  "webmPath": "/home/hatch/workspace/clawhunt/work-16755/clawhunt-16755/traces/session-14.webm",
+  "jsonlPath": "/home/hatch/workspace/clawhunt/work-16755/clawhunt-16755/traces/session-14.jsonl",
+  "keyframes": [
+    "/home/hatch/workspace/clawhunt/work-16755/clawhunt-16755/traces/keyframes/session-14-tick60.png",
+    "/home/hatch/workspace/clawhunt/work-16755/clawhunt-16755/traces/keyframes/session-14-tick1773.png",
+    "/home/hatch/workspace/clawhunt/work-16755/clawhunt-16755/traces/keyframes/session-14-tick3549.png",
+    "/home/hatch/workspace/clawhunt/work-16755/clawhunt-16755/traces/keyframes/session-14-tick64.png"
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "note": "targetLabel is the coverage slot aimed for; actualLabel is measured from the recorded result. session-12 (keyboard-agent) landed boundary instead of profit and session-15 was re-aimed to profit, so all five actual labels occur in every version.",
+  "slots": [
+    {
+      "session": "session-01",
+      "version": "v0.1",
+      "mode": "strategy-bot",
+      "strategy": "premium",
+      "profile": "payer",
+      "seed": 4,
+      "targetLabel": "high-score",
+      "actualLabel": "high-score",
+      "status": "recorded",
+      "gitCommit": "dbd79e4",
+      "construction": "deterministic strategy agent (not a human), seed selection",
+      "keyframes": [
+        "traces/keyframes/session-01-tick1779.png",
+        "traces/keyframes/session-01-tick2292.png",
+        "traces/keyframes/session-01-tick3552.png",
+        "traces/keyframes/session-01-tick60.png"
+      ]
+    },
+    {
+      "session": "session-02",
+      "version": "v0.1",
+      "mode": "keyboard-agent",
+      "strategy": "balanced",
+      "profile": "new_user",
+      "seed": 1,
+      "targetLabel": "profit",
+      "actualLabel": "profit",
+      "status": "recorded",
+      "gitCommit": "dbd79e4",
+      "construction": "seed/strategy/profile selection; keyboard-agent driven through real key events",
+      "keyframes": [
+        "traces/keyframes/session-02-tick109.png",
+        "traces/keyframes/session-02-tick1776.png",
+        "traces/keyframes/session-02-tick3546.png",
+        "traces/keyframes/session-02-tick60.png"
+      ]
+    },
+    {
+      "session": "session-03",
+      "version": "v0.1",
+      "mode": "scripted",
+      "strategy": "discount",
+      "profile": "payer",
+      "seed": 22,
+      "targetLabel": "breakeven",
+      "actualLabel": "breakeven",
+      "status": "recorded",
+      "gitCommit": "dbd79e4",
+      "construction": "deterministic strategy agent (not a human), seed selection",
+      "keyframes": [
+        "traces/keyframes/session-03-tick1776.png",
+        "traces/keyframes/session-03-tick2328.png",
+        "traces/keyframes/session-03-tick3546.png",
+        "traces/keyframes/session-03-tick60.png"
+      ]
+    },
+    {
+      "session": "session-04",
+      "version": "v0.1",
+      "mode": "scripted",
+      "strategy": "discount",
+      "profile": "new_user",
+      "seed": 3,
+      "targetLabel": "loss",
+      "actualLabel": "loss",
+      "status": "recorded",
+      "gitCommit": "dbd79e4",
+      "construction": "deterministic strategy agent (not a human), seed selection",
+      "keyframes": [
+        "traces/keyframes/session-04-tick1773.png",
+        "traces/keyframes/session-04-tick3543.png",
+        "traces/keyframes/session-04-tick60.png",
+        "traces/keyframes/session-04-tick78.png"
+      ]
+    },
+    {
+      "session": "session-05",
+      "version": "v0.1",
+      "mode": "strategy-bot",
+      "strategy": "adspam",
+      "profile": "returning_user",
+      "seed": 9,
+      "targetLabel": "boundary",
+      "actualLabel": "boundary",
+      "status": "recorded",
+      "gitCommit": "dbd79e4",
+      "construction": "deterministic strategy agent (not a human), seed selection",
+      "keyframes": [
+        "traces/keyframes/session-05-tick1776.png",
+        "traces/keyframes/session-05-tick18.png",
+        "traces/keyframes/session-05-tick3546.png",
+        "traces/keyframes/session-05-tick60.png"
+      ]
+    },
+    {
+      "session": "session-06",
+      "version": "v0.2",
+      "mode": "strategy-bot",
+      "strategy": "premium",
+      "profile": "new_user",
+      "seed": 6,
+      "targetLabel": "high-score",
+      "actualLabel": "high-score",
+      "status": "recorded",
+      "gitCommit": "9067ee3",
+      "construction": "deterministic strategy agent (not a human), seed selection",
+      "keyframes": [
+        "traces/keyframes/session-06-tick1776.png",
+        "traces/keyframes/session-06-tick3546.png",
+        "traces/keyframes/session-06-tick60.png",
+        "traces/keyframes/session-06-tick67.png"
+      ]
+    },
+    {
+      "session": "session-07",
+      "version": "v0.2",
+      "mode": "scripted",
+      "strategy": "shopper",
+      "profile": "payer",
+      "seed": 12,
+      "targetLabel": "profit",
+      "actualLabel": "profit",
+      "status": "recorded",
+      "gitCommit": "9067ee3",
+      "construction": "deterministic strategy agent (not a human), seed selection",
+      "keyframes": [
+        "traces/keyframes/session-07-tick1776.png",
+        "traces/keyframes/session-07-tick18.png",
+        "traces/keyframes/session-07-tick3552.png",
+        "traces/keyframes/session-07-tick60.png"
+      ]
+    },
+    {
+      "session": "session-08",
+      "version": "v0.2",
+      "mode": "strategy-bot",
+      "strategy": "discount",
+      "profile": "returning_user",
+      "seed": 30,
+      "targetLabel": "breakeven",
+      "actualLabel": "breakeven",
+      "status": "recorded",
+      "gitCommit": "9067ee3",
+      "construction": "deterministic strategy agent (not a human), seed selection",
+      "keyframes": [
+        "traces/keyframes/session-08-tick1776.png",
+        "traces/keyframes/session-08-tick18.png",
+        "traces/keyframes/session-08-tick3546.png",
+        "traces/keyframes/session-08-tick60.png"
+      ]
+    },
+    {
+      "session": "session-09",
+      "version": "v0.2",
+      "mode": "keyboard-agent",
+      "strategy": "discount",
+      "profile": "new_user",
+      "seed": 2,
+      "targetLabel": "loss",
+      "actualLabel": "loss",
+      "status": "recorded",
+      "gitCommit": "9067ee3",
+      "construction": "seed/strategy/profile selection; keyboard-agent driven through real key events",
+      "keyframes": [
+        "traces/keyframes/session-09-tick110.png",
+        "traces/keyframes/session-09-tick1767.png",
+        "traces/keyframes/session-09-tick3540.png",
+        "traces/keyframes/session-09-tick60.png"
+      ]
+    },
+    {
+      "session": "session-10",
+      "version": "v0.2",
+      "mode": "scripted",
+      "strategy": "promo",
+      "profile": "returning_user",
+      "seed": 3,
+      "targetLabel": "boundary",
+      "actualLabel": "boundary",
+      "status": "recorded",
+      "gitCommit": "9067ee3",
+      "construction": "deterministic strategy agent (not a human), seed selection",
+      "keyframes": [
+        "traces/keyframes/session-10-tick1776.png",
+        "traces/keyframes/session-10-tick18.png",
+        "traces/keyframes/session-10-tick3543.png",
+        "traces/keyframes/session-10-tick60.png"
+      ]
+    },
+    {
+      "session": "session-11",
+      "version": "v0.3",
+      "mode": "strategy-bot",
+      "strategy": "adwatcher",
+      "profile": "returning_user",
+      "seed": 3,
+      "targetLabel": "high-score",
+      "actualLabel": "high-score",
+      "status": "recorded",
+      "gitCommit": "fa97e6d",
+      "construction": "deterministic strategy agent (not a human), seed selection",
+      "keyframes": [
+        "traces/keyframes/session-11-tick1779.png",
+        "traces/keyframes/session-11-tick18.png",
+        "traces/keyframes/session-11-tick3546.png",
+        "traces/keyframes/session-11-tick60.png"
+      ]
+    },
+    {
+      "session": "session-12",
+      "version": "v0.3",
+      "mode": "keyboard-agent",
+      "strategy": "balanced",
+      "profile": "payer",
+      "seed": 17,
+      "targetLabel": "profit",
+      "actualLabel": "boundary",
+      "status": "recorded",
+      "gitCommit": "fa97e6d",
+      "construction": "seed/strategy/profile selection; keyboard-agent driven through real key events",
+      "keyframes": [
+        "traces/keyframes/session-12-tick1779.png",
+        "traces/keyframes/session-12-tick2064.png",
+        "traces/keyframes/session-12-tick3546.png",
+        "traces/keyframes/session-12-tick60.png"
+      ]
+    },
+    {
+      "session": "session-13",
+      "version": "v0.3",
+      "mode": "scripted",
+      "strategy": "discount",
+      "profile": "new_user",
+      "seed": 6,
+      "targetLabel": "breakeven",
+      "actualLabel": "breakeven",
+      "status": "recorded",
+      "gitCommit": "fa97e6d",
+      "construction": "deterministic strategy agent (not a human), seed selection",
+      "keyframes": [
+        "traces/keyframes/session-13-tick1776.png",
+        "traces/keyframes/session-13-tick3546.png",
+        "traces/keyframes/session-13-tick60.png",
+        "traces/keyframes/session-13-tick78.png"
+      ]
+    },
+    {
+      "session": "session-14",
+      "version": "v0.3",
+      "mode": "strategy-bot",
+      "strategy": "discount",
+      "profile": "new_user",
+      "seed": 9,
+      "targetLabel": "loss",
+      "actualLabel": "loss",
+      "status": "recorded",
+      "gitCommit": "fa97e6d",
+      "construction": "deterministic strategy agent (not a human), seed selection",
+      "keyframes": [
+        "traces/keyframes/session-14-tick1773.png",
+        "traces/keyframes/session-14-tick3549.png",
+        "traces/keyframes/session-14-tick60.png",
+        "traces/keyframes/session-14-tick64.png"
+      ]
+    },
+    {
+      "session": "session-15",
+      "version": "v0.3",
+      "mode": "scripted",
+      "strategy": "shopper",
+      "profile": "new_user",
+      "seed": 7,
+      "targetLabel": "boundary",
+      "actualLabel": "profit",
+      "status": "recorded",
+      "gitCommit": "fa97e6d",
+      "construction": "deterministic strategy agent (not a human), seed selection",
+      "keyframes": [
+        "traces/keyframes/session-15-tick1776.png",
+        "traces/keyframes/session-15-tick3546.png",
+        "traces/keyframes/session-15-tick60.png",
+        "traces/keyframes/session-15-tick78.png"
+      ]
+    }
+  ]
+}

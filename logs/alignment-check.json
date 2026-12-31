@@ -1,0 +1,702 @@
+{
+  "generatedAt": "2026-12-31T01:15:56.735Z",
+  "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "ffprobe": "ffprobe version 9.1 Copyright (c) 2007-2026 the FFmpeg developers",
+  "gate": "total+marker drift <=200ms decoded from WebM frames, 960x540, <=6MiB",
+  "note": "per-session marker drift measured by tools/check-drift.mjs decoding the white/magenta/cyan sync flashes from the WebM frames (20fps, 50ms resolution), relative to match-start; replayMatch = recorded inputs replayed through the tagged sim reproduce result label/net/served/lost; videos recorded from the PlayCanvas entry game/index.html",
+  "passes": 121,
+  "failures": 0,
+  "versions": {
+    "v0.1": 5,
+    "v0.2": 5,
+    "v0.3": 5
+  },
+  "modes": {
+    "strategy-bot": 6,
+    "keyboard-agent": 3,
+    "scripted": 6
+  },
+  "profiles": {
+    "payer": 4,
+    "new_user": 7,
+    "returning_user": 4
+  },
+  "labelsByVersion": {
+    "v0.1": {
+      "high-score": 1,
+      "profit": 1,
+      "breakeven": 1,
+      "loss": 1,
+      "boundary": 1
+    },
+    "v0.2": {
+      "high-score": 1,
+      "profit": 1,
+      "breakeven": 1,
+      "loss": 1,
+      "boundary": 1
+    },
+    "v0.3": {
+      "high-score": 1,
+      "boundary": 1,
+      "breakeven": 1,
+      "loss": 1,
+      "profit": 1
+    }
+  },
+  "funnel": {
+    "spawn": 628,
+    "price": 8,
+    "serve": 445,
+    "walkaway_price": 34,
+    "restock": 167,
+    "daily_goal_complete": 14,
+    "lost_patience": 119,
+    "end": 15,
+    "tutorial_step": 21,
+    "promo": 11,
+    "tutorial_complete": 7,
+    "return_gift_claimed": 4,
+    "ad_impression": 12,
+    "ad_click": 12,
+    "ad_reward": 12,
+    "ad_cooldown": 50,
+    "serve_fail": 64,
+    "shop_view": 2,
+    "shop_purchase": 1,
+    "shop_paywall": 1
+  },
+  "maxDriftMs": 200,
+  "sessions": [
+    {
+      "sessionId": "session-01",
+      "version": "v0.1",
+      "mode": "strategy-bot",
+      "strategy": "premium",
+      "profile": "payer",
+      "seed": 4,
+      "label": "high-score",
+      "netProfit": 475,
+      "sizeBytes": 2497594,
+      "resolution": "960x540",
+      "videoDurationMs": 61880,
+      "markers": [
+        {
+          "marker": "match-start",
+          "jsonlMs": 0,
+          "videoMs": 350,
+          "driftMs": 0
+        },
+        {
+          "marker": "midpoint",
+          "jsonlMs": 30000,
+          "videoMs": 30500,
+          "driftMs": 150
+        },
+        {
+          "marker": "match-end",
+          "jsonlMs": 60000,
+          "videoMs": 60550,
+          "driftMs": 200
+        }
+      ],
+      "totalDriftMs": 200,
+      "maxDriftMs": 200,
+      "replayMatch": true,
+      "keyframes": [
+        "session-01-tick1779.png",
+        "session-01-tick2292.png",
+        "session-01-tick3552.png",
+        "session-01-tick60.png"
+      ]
+    },
+    {
+      "sessionId": "session-02",
+      "version": "v0.1",
+      "mode": "keyboard-agent",
+      "strategy": "balanced",
+      "profile": "new_user",
+      "seed": 1,
+      "label": "profit",
+      "netProfit": 85,
+      "sizeBytes": 2789954,
+      "resolution": "960x540",
+      "videoDurationMs": 61880,
+      "markers": [
+        {
+          "marker": "match-start",
+          "jsonlMs": 0,
+          "videoMs": 400,
+          "driftMs": 0
+        },
+        {
+          "marker": "midpoint",
+          "jsonlMs": 30000,
+          "videoMs": 30500,
+          "driftMs": 100
+        },
+        {
+          "marker": "match-end",
+          "jsonlMs": 60000,
+          "videoMs": 60500,
+          "driftMs": 100
+        }
+      ],
+      "totalDriftMs": 100,
+      "maxDriftMs": 100,
+      "replayMatch": true,
+      "keyframes": [
+        "session-02-tick109.png",
+        "session-02-tick1776.png",
+        "session-02-tick3546.png",
+        "session-02-tick60.png"
+      ]
+    },
+    {
+      "sessionId": "session-03",
+      "version": "v0.1",
+      "mode": "scripted",
+      "strategy": "discount",
+      "profile": "payer",
+      "seed": 22,
+      "label": "breakeven",
+      "netProfit": 11,
+      "sizeBytes": 2666940,
+      "resolution": "960x540",
+      "videoDurationMs": 62040,
+      "markers": [
+        {
+          "marker": "match-start",
+          "jsonlMs": 0,
+          "videoMs": 450,
+          "driftMs": 0
+        },
+        {
+          "marker": "midpoint",
+          "jsonlMs": 30000,
+          "videoMs": 30550,
+          "driftMs": 100
+        },
+        {
+          "marker": "match-end",
+          "jsonlMs": 60000,
+          "videoMs": 60550,
+          "driftMs": 100
+        }
+      ],
+      "totalDriftMs": 100,
+      "maxDriftMs": 100,
+      "replayMatch": true,
+      "keyframes": [
+        "session-03-tick1776.png",
+        "session-03-tick2328.png",
+        "session-03-tick3546.png",
+        "session-03-tick60.png"
+      ]
+    },
+    {
+      "sessionId": "session-04",
+      "version": "v0.1",
+      "mode": "scripted",
+      "strategy": "discount",
+      "profile": "new_user",
+      "seed": 3,
+      "label": "loss",
+      "netProfit": -54,
+      "sizeBytes": 2741235,
+      "resolution": "960x540",
+      "videoDurationMs": 62040,
+      "markers": [
+        {
+          "marker": "match-start",
+          "jsonlMs": 0,
+          "videoMs": 600,
+          "driftMs": 0
+        },
+        {
+          "marker": "midpoint",
+          "jsonlMs": 30000,
+          "videoMs": 30650,
+          "driftMs": 50
+        },
+        {
+          "marker": "match-end",
+          "jsonlMs": 60000,
+          "videoMs": 60650,
+          "driftMs": 50
+        }
+      ],
+      "totalDriftMs": 50,
+      "maxDriftMs": 50,
+      "replayMatch": true,
+      "keyframes": [
+        "session-04-tick1773.png",
+        "session-04-tick3543.png",
+        "session-04-tick60.png",
+        "session-04-tick78.png"
+      ]
+    },
+    {
+      "sessionId": "session-05",
+      "version": "v0.1",
+      "mode": "strategy-bot",
+      "strategy": "adspam",
+      "profile": "returning_user",
+      "seed": 9,
+      "label": "boundary",
+      "netProfit": 290,
+      "sizeBytes": 2713472,
+      "resolution": "960x540",
+      "videoDurationMs": 62200,
+      "markers": [
+        {
+          "marker": "match-start",
+          "jsonlMs": 0,
+          "videoMs": 500,
+          "driftMs": 0
+        },
+        {
+          "marker": "midpoint",
+          "jsonlMs": 30000,
+          "videoMs": 30600,
+          "driftMs": 100
+        },
+        {
+          "marker": "match-end",
+          "jsonlMs": 60000,
+          "videoMs": 60600,
+          "driftMs": 100
+        }
+      ],
+      "totalDriftMs": 100,
+      "maxDriftMs": 100,
+      "replayMatch": true,
+      "keyframes": [
+        "session-05-tick1776.png",
+        "session-05-tick18.png",
+        "session-05-tick3546.png",
+        "session-05-tick60.png"
+      ]
+    },
+    {
+      "sessionId": "session-06",
+      "version": "v0.2",
+      "mode": "strategy-bot",
+      "strategy": "premium",
+      "profile": "new_user",
+      "seed": 6,
+      "label": "high-score",
+      "netProfit": 320,
+      "sizeBytes": 2391355,
+      "resolution": "960x540",
+      "videoDurationMs": 61920,
+      "markers": [
+        {
+          "marker": "match-start",
+          "jsonlMs": 0,
+          "videoMs": 350,
+          "driftMs": 0
+        },
+        {
+          "marker": "midpoint",
+          "jsonlMs": 30000,
+          "videoMs": 30450,
+          "driftMs": 100
+        },
+        {
+          "marker": "match-end",
+          "jsonlMs": 60000,
+          "videoMs": 60450,
+          "driftMs": 100
+        }
+      ],
+      "totalDriftMs": 100,
+      "maxDriftMs": 100,
+      "replayMatch": true,
+      "keyframes": [
+        "session-06-tick1776.png",
+        "session-06-tick3546.png",
+        "session-06-tick60.png",
+        "session-06-tick67.png"
+      ]
+    },
+    {
+      "sessionId": "session-07",
+      "version": "v0.2",
+      "mode": "scripted",
+      "strategy": "shopper",
+      "profile": "payer",
+      "seed": 12,
+      "label": "profit",
+      "netProfit": 115,
+      "sizeBytes": 2652630,
+      "resolution": "960x540",
+      "videoDurationMs": 62000,
+      "markers": [
+        {
+          "marker": "match-start",
+          "jsonlMs": 0,
+          "videoMs": 450,
+          "driftMs": 0
+        },
+        {
+          "marker": "midpoint",
+          "jsonlMs": 30000,
+          "videoMs": 30550,
+          "driftMs": 100
+        },
+        {
+          "marker": "match-end",
+          "jsonlMs": 60000,
+          "videoMs": 60650,
+          "driftMs": 200
+        }
+      ],
+      "totalDriftMs": 200,
+      "maxDriftMs": 200,
+      "replayMatch": true,
+      "keyframes": [
+        "session-07-tick1776.png",
+        "session-07-tick18.png",
+        "session-07-tick3552.png",
+        "session-07-tick60.png"
+      ]
+    },
+    {
+      "sessionId": "session-08",
+      "version": "v0.2",
+      "mode": "strategy-bot",
+      "strategy": "discount",
+      "profile": "returning_user",
+      "seed": 30,
+      "label": "breakeven",
+      "netProfit": -1,
+      "sizeBytes": 2715035,
+      "resolution": "960x540",
+      "videoDurationMs": 62120,
+      "markers": [
+        {
+          "marker": "match-start",
+          "jsonlMs": 0,
+          "videoMs": 500,
+          "driftMs": 0
+        },
+        {
+          "marker": "midpoint",
+          "jsonlMs": 30000,
+          "videoMs": 30600,
+          "driftMs": 100
+        },
+        {
+          "marker": "match-end",
+          "jsonlMs": 60000,
+          "videoMs": 60600,
+          "driftMs": 100
+        }
+      ],
+      "totalDriftMs": 100,
+      "maxDriftMs": 100,
+      "replayMatch": true,
+      "keyframes": [
+        "session-08-tick1776.png",
+        "session-08-tick18.png",
+        "session-08-tick3546.png",
+        "session-08-tick60.png"
+      ]
+    },
+    {
+      "sessionId": "session-09",
+      "version": "v0.2",
+      "mode": "keyboard-agent",
+      "strategy": "discount",
+      "profile": "new_user",
+      "seed": 2,
+      "label": "loss",
+      "netProfit": -81,
+      "sizeBytes": 2730628,
+      "resolution": "960x540",
+      "videoDurationMs": 61880,
+      "markers": [
+        {
+          "marker": "match-start",
+          "jsonlMs": 0,
+          "videoMs": 500,
+          "driftMs": 0
+        },
+        {
+          "marker": "midpoint",
+          "jsonlMs": 30000,
+          "videoMs": 30450,
+          "driftMs": 50
+        },
+        {
+          "marker": "match-end",
+          "jsonlMs": 60000,
+          "videoMs": 60500,
+          "driftMs": 0
+        }
+      ],
+      "totalDriftMs": 0,
+      "maxDriftMs": 50,
+      "replayMatch": true,
+      "keyframes": [
+        "session-09-tick110.png",
+        "session-09-tick1767.png",
+        "session-09-tick3540.png",
+        "session-09-tick60.png"
+      ]
+    },
+    {
+      "sessionId": "session-10",
+      "version": "v0.2",
+      "mode": "scripted",
+      "strategy": "promo",
+      "profile": "returning_user",
+      "seed": 3,
+      "label": "boundary",
+      "netProfit": 69,
+      "sizeBytes": 2831653,
+      "resolution": "960x540",
+      "videoDurationMs": 62000,
+      "markers": [
+        {
+          "marker": "match-start",
+          "jsonlMs": 0,
+          "videoMs": 500,
+          "driftMs": 0
+        },
+        {
+          "marker": "midpoint",
+          "jsonlMs": 30000,
+          "videoMs": 30600,
+          "driftMs": 100
+        },
+        {
+          "marker": "match-end",
+          "jsonlMs": 60000,
+          "videoMs": 60550,
+          "driftMs": 50
+        }
+      ],
+      "totalDriftMs": 50,
+      "maxDriftMs": 100,
+      "replayMatch": true,
+      "keyframes": [
+        "session-10-tick1776.png",
+        "session-10-tick18.png",
+        "session-10-tick3543.png",
+        "session-10-tick60.png"
+      ]
+    },
+    {
+      "sessionId": "session-11",
+      "version": "v0.3",
+      "mode": "strategy-bot",
+      "strategy": "adwatcher",
+      "profile": "returning_user",
+      "seed": 3,
+      "label": "high-score",
+      "netProfit": 299,
+      "sizeBytes": 2894681,
+      "resolution": "960x540",
+      "videoDurationMs": 61920,
+      "markers": [
+        {
+          "marker": "match-start",
+          "jsonlMs": 0,
+          "videoMs": 400,
+          "driftMs": 0
+        },
+        {
+          "marker": "midpoint",
+          "jsonlMs": 30000,
+          "videoMs": 30550,
+          "driftMs": 150
+        },
+        {
+          "marker": "match-end",
+          "jsonlMs": 60000,
+          "videoMs": 60500,
+          "driftMs": 100
+        }
+      ],
+      "totalDriftMs": 100,
+      "maxDriftMs": 150,
+      "replayMatch": true,
+      "keyframes": [
+        "session-11-tick1779.png",
+        "session-11-tick18.png",
+        "session-11-tick3546.png",
+        "session-11-tick60.png"
+      ]
+    },
+    {
+      "sessionId": "session-12",
+      "version": "v0.3",
+      "mode": "keyboard-agent",
+      "strategy": "balanced",
+      "profile": "payer",
+      "seed": 17,
+      "label": "boundary",
+      "netProfit": 184,
+      "sizeBytes": 2766156,
+      "resolution": "960x540",
+      "videoDurationMs": 62120,
+      "markers": [
+        {
+          "marker": "match-start",
+          "jsonlMs": 0,
+          "videoMs": 550,
+          "driftMs": 0
+        },
+        {
+          "marker": "midpoint",
+          "jsonlMs": 30000,
+          "videoMs": 30700,
+          "driftMs": 150
+        },
+        {
+          "marker": "match-end",
+          "jsonlMs": 60000,
+          "videoMs": 60650,
+          "driftMs": 100
+        }
+      ],
+      "totalDriftMs": 100,
+      "maxDriftMs": 150,
+      "replayMatch": true,
+      "keyframes": [
+        "session-12-tick1779.png",
+        "session-12-tick2064.png",
+        "session-12-tick3546.png",
+        "session-12-tick60.png"
+      ]
+    },
+    {
+      "sessionId": "session-13",
+      "version": "v0.3",
+      "mode": "scripted",
+      "strategy": "discount",
+      "profile": "new_user",
+      "seed": 6,
+      "label": "breakeven",
+      "netProfit": 8,
+      "sizeBytes": 2709702,
+      "resolution": "960x540",
+      "videoDurationMs": 62040,
+      "markers": [
+        {
+          "marker": "match-start",
+          "jsonlMs": 0,
+          "videoMs": 450,
+          "driftMs": 0
+        },
+        {
+          "marker": "midpoint",
+          "jsonlMs": 30000,
+          "videoMs": 30550,
+          "driftMs": 100
+        },
+        {
+          "marker": "match-end",
+          "jsonlMs": 60000,
+          "videoMs": 60550,
+          "driftMs": 100
+        }
+      ],
+      "totalDriftMs": 100,
+      "maxDriftMs": 100,
+      "replayMatch": true,
+      "keyframes": [
+        "session-13-tick1776.png",
+        "session-13-tick3546.png",
+        "session-13-tick60.png",
+        "session-13-tick78.png"
+      ]
+    },
+    {
+      "sessionId": "session-14",
+      "version": "v0.3",
+      "mode": "strategy-bot",
+      "strategy": "discount",
+      "profile": "new_user",
+      "seed": 9,
+      "label": "loss",
+      "netProfit": -39,
+      "sizeBytes": 2719882,
+      "resolution": "960x540",
+      "videoDurationMs": 62000,
+      "markers": [
+        {
+          "marker": "match-start",
+          "jsonlMs": 0,
+          "videoMs": 550,
+          "driftMs": 0
+        },
+        {
+          "marker": "midpoint",
+          "jsonlMs": 30000,
+          "videoMs": 30600,
+          "driftMs": 50
+        },
+        {
+          "marker": "match-end",
+          "jsonlMs": 60000,
+          "videoMs": 60700,
+          "driftMs": 150
+        }
+      ],
+      "totalDriftMs": 150,
+      "maxDriftMs": 150,
+      "replayMatch": true,
+      "keyframes": [
+        "session-14-tick1773.png",
+        "session-14-tick3549.png",
+        "session-14-tick60.png",
+        "session-14-tick64.png"
+      ]
+    },
+    {
+      "sessionId": "session-15",
+      "version": "v0.3",
+      "mode": "scripted",
+      "strategy": "shopper",
+      "profile": "new_user",
+      "seed": 7,
+      "label": "profit",
+      "netProfit": 118,
+      "sizeBytes": 2690676,
+      "resolution": "960x540",
+      "videoDurationMs": 61880,
+      "markers": [
+        {
+          "marker": "match-start",
+          "jsonlMs": 0,
+          "videoMs": 450,
+          "driftMs": 0
+        },
+        {
+          "marker": "midpoint",
+          "jsonlMs": 30000,
+          "videoMs": 30550,
+          "driftMs": 100
+        },
+        {
+          "marker": "match-end",
+          "jsonlMs": 60000,
+          "videoMs": 60550,
+          "driftMs": 100
+        }
+      ],
+      "totalDriftMs": 100,
+      "maxDriftMs": 100,
+      "replayMatch": true,
+      "keyframes": [
+        "session-15-tick1776.png",
+        "session-15-tick3546.png",
+        "session-15-tick60.png",
+        "session-15-tick78.png"
+      ]
+    }
+  ]
+}

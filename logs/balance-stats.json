@@ -1,0 +1,657 @@
+{
+  "seeds": 20,
+  "stats": {
+    "v0.1": {
+      "new_user/balanced": {
+        "netMedian": 105,
+        "servedMedian": 31,
+        "lostMedian": 8,
+        "lostRateMedian": 0.205,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "profit": 20
+        }
+      },
+      "new_user/premium": {
+        "netMedian": 401,
+        "servedMedian": 28,
+        "lostMedian": 17,
+        "lostRateMedian": 0.378,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "high-score": 19,
+          "boundary": 1
+        }
+      },
+      "new_user/discount": {
+        "netMedian": -38,
+        "servedMedian": 31,
+        "lostMedian": 8,
+        "lostRateMedian": 0.205,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "loss": 17,
+          "breakeven": 3
+        }
+      },
+      "new_user/promo": {
+        "netMedian": 57,
+        "servedMedian": 31,
+        "lostMedian": 14,
+        "lostRateMedian": 0.311,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "boundary": 20
+        }
+      },
+      "new_user/shopper": {
+        "netMedian": 25,
+        "servedMedian": 31,
+        "lostMedian": 8,
+        "lostRateMedian": 0.205,
+        "adRewardsMedian": 0,
+        "overflowRate": 0.9,
+        "labels": {
+          "boundary": 18,
+          "profit": 1,
+          "loss": 1
+        }
+      },
+      "new_user/adwatcher": {
+        "netMedian": 134,
+        "servedMedian": 28,
+        "lostMedian": 11,
+        "lostRateMedian": 0.282,
+        "adRewardsMedian": 3,
+        "overflowRate": 0,
+        "labels": {
+          "profit": 20
+        }
+      },
+      "payer/balanced": {
+        "netMedian": 111,
+        "servedMedian": 31,
+        "lostMedian": 11,
+        "lostRateMedian": 0.262,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "boundary": 17,
+          "profit": 3
+        }
+      },
+      "payer/premium": {
+        "netMedian": 406,
+        "servedMedian": 27,
+        "lostMedian": 19,
+        "lostRateMedian": 0.413,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "high-score": 17,
+          "boundary": 3
+        }
+      },
+      "payer/discount": {
+        "netMedian": -2,
+        "servedMedian": 31,
+        "lostMedian": 11,
+        "lostRateMedian": 0.262,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "boundary": 19,
+          "breakeven": 1
+        }
+      },
+      "payer/promo": {
+        "netMedian": 73,
+        "servedMedian": 31,
+        "lostMedian": 14,
+        "lostRateMedian": 0.318,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "boundary": 20
+        }
+      },
+      "payer/shopper": {
+        "netMedian": 98,
+        "servedMedian": 31,
+        "lostMedian": 11,
+        "lostRateMedian": 0.262,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "boundary": 19,
+          "profit": 1
+        }
+      },
+      "payer/adwatcher": {
+        "netMedian": 167,
+        "servedMedian": 28,
+        "lostMedian": 9,
+        "lostRateMedian": 0.243,
+        "adRewardsMedian": 3,
+        "overflowRate": 0,
+        "labels": {
+          "profit": 9,
+          "boundary": 10,
+          "high-score": 1
+        }
+      },
+      "returning_user/balanced": {
+        "netMedian": 142,
+        "servedMedian": 31,
+        "lostMedian": 8,
+        "lostRateMedian": 0.205,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "profit": 20
+        }
+      },
+      "returning_user/premium": {
+        "netMedian": 440,
+        "servedMedian": 24,
+        "lostMedian": 16,
+        "lostRateMedian": 0.4,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "high-score": 20
+        }
+      },
+      "returning_user/discount": {
+        "netMedian": 32,
+        "servedMedian": 31,
+        "lostMedian": 5,
+        "lostRateMedian": 0.139,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "profit": 14,
+          "breakeven": 5,
+          "loss": 1
+        }
+      },
+      "returning_user/promo": {
+        "netMedian": 111,
+        "servedMedian": 31,
+        "lostMedian": 13,
+        "lostRateMedian": 0.295,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "boundary": 20
+        }
+      },
+      "returning_user/shopper": {
+        "netMedian": 105,
+        "servedMedian": 30,
+        "lostMedian": 5,
+        "lostRateMedian": 0.143,
+        "adRewardsMedian": 0,
+        "overflowRate": 1,
+        "labels": {
+          "boundary": 20
+        }
+      },
+      "returning_user/adwatcher": {
+        "netMedian": 208,
+        "servedMedian": 28,
+        "lostMedian": 7,
+        "lostRateMedian": 0.2,
+        "adRewardsMedian": 3,
+        "overflowRate": 0,
+        "labels": {
+          "profit": 6,
+          "high-score": 14
+        }
+      }
+    },
+    "v0.2": {
+      "new_user/balanced": {
+        "netMedian": 109,
+        "servedMedian": 33,
+        "lostMedian": 6,
+        "lostRateMedian": 0.154,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "profit": 19,
+          "boundary": 1
+        }
+      },
+      "new_user/premium": {
+        "netMedian": 277,
+        "servedMedian": 21,
+        "lostMedian": 23,
+        "lostRateMedian": 0.535,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "high-score": 19,
+          "profit": 1
+        }
+      },
+      "new_user/discount": {
+        "netMedian": -49,
+        "servedMedian": 33,
+        "lostMedian": 6,
+        "lostRateMedian": 0.154,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "loss": 17,
+          "breakeven": 2,
+          "boundary": 1
+        }
+      },
+      "new_user/promo": {
+        "netMedian": 41,
+        "servedMedian": 33,
+        "lostMedian": 16,
+        "lostRateMedian": 0.327,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "boundary": 18,
+          "profit": 2
+        }
+      },
+      "new_user/shopper": {
+        "netMedian": 39,
+        "servedMedian": 33,
+        "lostMedian": 6,
+        "lostRateMedian": 0.154,
+        "adRewardsMedian": 0,
+        "overflowRate": 0.95,
+        "labels": {
+          "boundary": 19,
+          "loss": 1
+        }
+      },
+      "new_user/adwatcher": {
+        "netMedian": 141,
+        "servedMedian": 30,
+        "lostMedian": 10,
+        "lostRateMedian": 0.25,
+        "adRewardsMedian": 3,
+        "overflowRate": 0,
+        "labels": {
+          "profit": 20
+        }
+      },
+      "payer/balanced": {
+        "netMedian": 115,
+        "servedMedian": 33,
+        "lostMedian": 11,
+        "lostRateMedian": 0.25,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "boundary": 14,
+          "profit": 6
+        }
+      },
+      "payer/premium": {
+        "netMedian": 345,
+        "servedMedian": 21,
+        "lostMedian": 26,
+        "lostRateMedian": 0.556,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "high-score": 19,
+          "profit": 1
+        }
+      },
+      "payer/discount": {
+        "netMedian": -14,
+        "servedMedian": 33,
+        "lostMedian": 10,
+        "lostRateMedian": 0.233,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "boundary": 14,
+          "loss": 4,
+          "breakeven": 1,
+          "profit": 1
+        }
+      },
+      "payer/promo": {
+        "netMedian": 46,
+        "servedMedian": 33,
+        "lostMedian": 19,
+        "lostRateMedian": 0.358,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "boundary": 19,
+          "profit": 1
+        }
+      },
+      "payer/shopper": {
+        "netMedian": 101,
+        "servedMedian": 33,
+        "lostMedian": 10,
+        "lostRateMedian": 0.233,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "boundary": 14,
+          "profit": 6
+        }
+      },
+      "payer/adwatcher": {
+        "netMedian": 182,
+        "servedMedian": 30,
+        "lostMedian": 10,
+        "lostRateMedian": 0.256,
+        "adRewardsMedian": 3,
+        "overflowRate": 0,
+        "labels": {
+          "boundary": 12,
+          "profit": 7,
+          "high-score": 1
+        }
+      },
+      "returning_user/balanced": {
+        "netMedian": 148,
+        "servedMedian": 33,
+        "lostMedian": 6,
+        "lostRateMedian": 0.154,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "profit": 20
+        }
+      },
+      "returning_user/premium": {
+        "netMedian": 311,
+        "servedMedian": 19,
+        "lostMedian": 21,
+        "lostRateMedian": 0.525,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "high-score": 19,
+          "profit": 1
+        }
+      },
+      "returning_user/discount": {
+        "netMedian": 33,
+        "servedMedian": 33,
+        "lostMedian": 3,
+        "lostRateMedian": 0.083,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "profit": 17,
+          "loss": 1,
+          "breakeven": 2
+        }
+      },
+      "returning_user/promo": {
+        "netMedian": 93,
+        "servedMedian": 33,
+        "lostMedian": 15,
+        "lostRateMedian": 0.306,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "boundary": 16,
+          "profit": 4
+        }
+      },
+      "returning_user/shopper": {
+        "netMedian": 131,
+        "servedMedian": 33,
+        "lostMedian": 4,
+        "lostRateMedian": 0.108,
+        "adRewardsMedian": 0,
+        "overflowRate": 1,
+        "labels": {
+          "boundary": 20
+        }
+      },
+      "returning_user/adwatcher": {
+        "netMedian": 221,
+        "servedMedian": 30,
+        "lostMedian": 7,
+        "lostRateMedian": 0.189,
+        "adRewardsMedian": 3,
+        "overflowRate": 0,
+        "labels": {
+          "high-score": 15,
+          "profit": 5
+        }
+      }
+    },
+    "v0.3": {
+      "new_user/balanced": {
+        "netMedian": 166,
+        "servedMedian": 33,
+        "lostMedian": 6,
+        "lostRateMedian": 0.154,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "profit": 19,
+          "boundary": 1
+        }
+      },
+      "new_user/premium": {
+        "netMedian": 344,
+        "servedMedian": 21,
+        "lostMedian": 23,
+        "lostRateMedian": 0.535,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "high-score": 20
+        }
+      },
+      "new_user/discount": {
+        "netMedian": -5,
+        "servedMedian": 33,
+        "lostMedian": 6,
+        "lostRateMedian": 0.154,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "breakeven": 11,
+          "loss": 7,
+          "profit": 1,
+          "boundary": 1
+        }
+      },
+      "new_user/promo": {
+        "netMedian": 114,
+        "servedMedian": 33,
+        "lostMedian": 16,
+        "lostRateMedian": 0.327,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "boundary": 18,
+          "profit": 2
+        }
+      },
+      "new_user/shopper": {
+        "netMedian": 94,
+        "servedMedian": 33,
+        "lostMedian": 6,
+        "lostRateMedian": 0.154,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "profit": 19,
+          "boundary": 1
+        }
+      },
+      "new_user/adwatcher": {
+        "netMedian": 200,
+        "servedMedian": 30,
+        "lostMedian": 10,
+        "lostRateMedian": 0.25,
+        "adRewardsMedian": 3,
+        "overflowRate": 0,
+        "labels": {
+          "high-score": 10,
+          "profit": 10
+        }
+      },
+      "payer/balanced": {
+        "netMedian": 171,
+        "servedMedian": 33,
+        "lostMedian": 11,
+        "lostRateMedian": 0.25,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "boundary": 14,
+          "profit": 5,
+          "high-score": 1
+        }
+      },
+      "payer/premium": {
+        "netMedian": 389,
+        "servedMedian": 21,
+        "lostMedian": 26,
+        "lostRateMedian": 0.556,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "high-score": 20
+        }
+      },
+      "payer/discount": {
+        "netMedian": 20,
+        "servedMedian": 33,
+        "lostMedian": 10,
+        "lostRateMedian": 0.233,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "boundary": 14,
+          "breakeven": 2,
+          "profit": 4
+        }
+      },
+      "payer/promo": {
+        "netMedian": 120,
+        "servedMedian": 33,
+        "lostMedian": 19,
+        "lostRateMedian": 0.358,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "boundary": 19,
+          "profit": 1
+        }
+      },
+      "payer/shopper": {
+        "netMedian": 160,
+        "servedMedian": 33,
+        "lostMedian": 10,
+        "lostRateMedian": 0.233,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "boundary": 14,
+          "profit": 5,
+          "high-score": 1
+        }
+      },
+      "payer/adwatcher": {
+        "netMedian": 238,
+        "servedMedian": 30,
+        "lostMedian": 10,
+        "lostRateMedian": 0.256,
+        "adRewardsMedian": 3,
+        "overflowRate": 0,
+        "labels": {
+          "boundary": 12,
+          "high-score": 8
+        }
+      },
+      "returning_user/balanced": {
+        "netMedian": 203,
+        "servedMedian": 33,
+        "lostMedian": 6,
+        "lostRateMedian": 0.154,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "profit": 6,
+          "high-score": 14
+        }
+      },
+      "returning_user/premium": {
+        "netMedian": 357,
+        "servedMedian": 19,
+        "lostMedian": 21,
+        "lostRateMedian": 0.525,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "high-score": 20
+        }
+      },
+      "returning_user/discount": {
+        "netMedian": 64,
+        "servedMedian": 33,
+        "lostMedian": 3,
+        "lostRateMedian": 0.083,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "profit": 20
+        }
+      },
+      "returning_user/promo": {
+        "netMedian": 160,
+        "servedMedian": 33,
+        "lostMedian": 15,
+        "lostRateMedian": 0.306,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "boundary": 16,
+          "profit": 3,
+          "high-score": 1
+        }
+      },
+      "returning_user/shopper": {
+        "netMedian": 187,
+        "servedMedian": 33,
+        "lostMedian": 4,
+        "lostRateMedian": 0.108,
+        "adRewardsMedian": 0,
+        "overflowRate": 0,
+        "labels": {
+          "profit": 13,
+          "high-score": 7
+        }
+      },
+      "returning_user/adwatcher": {
+        "netMedian": 271,
+        "servedMedian": 30,
+        "lostMedian": 7,
+        "lostRateMedian": 0.189,
+        "adRewardsMedian": 3,
+        "overflowRate": 0,
+        "labels": {
+          "high-score": 20
+        }
+      }
+    }
+  }
+}
