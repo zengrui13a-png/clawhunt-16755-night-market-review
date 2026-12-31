@@ -53,7 +53,8 @@ function adStack(sim) {
 const v1 = loadSim('v0.1'), v2 = loadSim('v0.2'), v3 = loadSim('v0.3');
 const checks = [];
 const b1=[v1,v2,v3].map(bundleCharge);
-checks.push(['bug-001 v0.1+v0.2 double-discounted (=19), v0.3 single (=24)', b1[0]===19&&b1[1]===19&&b1[2]===24, JSON.stringify(b1)]);
+checks.push(['bug-001 v0.1+v0.2 double-discounted (=19)', b1[0]===19&&b1[1]===19, JSON.stringify(b1.slice(0,2))]);
+checks.push(['bug-001 v0.3 single discount (=24)', b1[2]===24, `charge=${b1[2]}`]);
 const b2=[v1,v2,v3].map(headPatience);
 checks.push(['bug-002 v0.1 head patience never decays (queue>0)', b2[0].queue>0&&b2[0].headPatience===b2[0].headMax, JSON.stringify(b2[0])]);
 checks.push(['bug-002 v0.2+v0.3 patience decays (lost>0)', b2[1].lost>0&&b2[2].lost>0, JSON.stringify(b2.slice(1))]);

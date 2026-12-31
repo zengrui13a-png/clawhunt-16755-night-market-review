@@ -38,8 +38,8 @@ All five outcome labels (profit/loss/breakeven/high-score/boundary)
 occur in every version; modes 6 strategy-bot / 6 scripted /
 3 keyboard-agent; profiles new_user/payer/returning_user all covered.
 Measured max marker drift 150 ms (gate <=200 ms), sessions
-2.28-2.76 MiB (gate <=6 MiB), `npm run verify:traces` PASS
-(136 pass) + bug-checks PASS (7/7), exit 0
+2.28-2.76 MiB (gate <=6 MiB), `npm test` 14/14, `npm run verify:traces` PASS
+(136 pass) + bug-checks PASS (8/8), exit 0
 (logs/verify-traces-final.log, logs/alignment-check.json).
 
 ## Layout
@@ -58,6 +58,8 @@ Measured max marker drift 150 ms (gate <=200 ms), sessions
   `verify-traces.mjs`, `bug-checks.mjs` (dual assertions across tags),
   `bug-replay.mjs`, `balance-stats.mjs`.
 - `logs/` — verification evidence incl. `alignment-check.json`.
+- `vendor/` — PlayCanvas 2.25.0 offline runtime + licence text.
+- `LICENSE`, `LICENSES.md`, `THIRD_PARTY_LICENSES.md` — provenance/licences.
 
 ### Trace JSONL Schema (summary; full spec in traces/SCHEMA.md)
 - header: seq,type,schemaVersion,sessionId,gameVersion,gitCommit,configHash,seed,tickRate,mode,strategy,profile,videoFile,videoOffsetMs,videoTailPaddingMs
