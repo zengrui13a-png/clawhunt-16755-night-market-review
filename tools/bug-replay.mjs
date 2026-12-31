@@ -7,7 +7,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const [tag, seedArg, strategy, profile] = process.argv.slice(2);
-if (!tag || !seedArg) { console.error('usage: bug-replay.mjs <tag> <seed> [strategy] [profile]'); process.exit(2); }
+if (!['v0.1','v0.2','v0.3'].includes(tag) || !seedArg) { console.error('usage: bug-replay.mjs <tag> <seed> [strategy] [profile]'); process.exit(2); }
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 const tmp = mkdtempSync(join(tmpdir(), 'night-market-replay-'));

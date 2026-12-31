@@ -18,6 +18,7 @@ function loadSim(tag) {
     return require(join(tmp, 'game/src/sim.js'));
   } finally { rmSync(tmp, { recursive: true, force: true }); }
 }
+// Upper median (element floor(N/2) after sort), used consistently in review numbers.
 const median = a => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
 const out = {};
 for (const tag of ['v0.1', 'v0.2', 'v0.3']) {

@@ -19,13 +19,17 @@ if (!sessionId || !seedArg || !mode || !strategy || !profile || !gameVersion || 
   console.error('usage: record.mjs <sessionId> <seed> <mode> <strategy> <profile> <gameVersion> <gitCommit> [outDir]');
   process.exit(2);
 }
+if (!/^[A-Za-z0-9_-]+$/.test(sessionId)) { console.error('bad sessionId'); process.exit(2); }
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, outArg || 'traces');
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' };
 const server = createServer(async (req, res) => {
   const rel = req.url.split('?')[0] === '/' ? 'game/index.html' : req.url.split('?')[0].replace(/^\//, '');
   try {
-    const body = await readFile(join(root, rel));
+    const { resolve } = await import('node:path');
+    const target = resolve(root, rel);
+    if (!target.startsWith(resolve(root) + '/')) { res.writeHead(403); res.end('forbidden'); return; }
+    const body = await readFile(target);
     res.writeHead(200, { 'content-type': types[extname(rel)] || 'application/octet-stream' }); res.end(body);
   } catch { res.writeHead(404); res.end('not found'); }
 });
@@ -53,7 +57,9 @@ if (mode === 'keyboard-agent') {
   const policy = simKb.createPolicy(strategy, Number(seedArg));
   const KEY = { serve: 'KeyS', restock: 'KeyR', ad: 'KeyA', promo: 'KeyP',
     buy_expansion: 'KeyB', claim_return_gift: 'KeyG' };
+  let busy = false;
   const timer = setInterval(async () => {
+    if (busy) return; busy = true;
     try {
       const snap = await page.evaluate(() => window.__NM__.snapshot());
       if (snap.done) { clearInterval(timer); return; }
@@ -63,7 +69,7 @@ if (mode === 'keyboard-agent') {
       } else if (KEY[action.type]) {
         await page.keyboard.press(KEY[action.type]);
       }
-    } catch { clearInterval(timer); }
+    } catch { clearInterval(timer); } finally { busy = false; }
   }, 200);
   page.once('close', () => clearInterval(timer));
 }
@@ -75,12 +81,23 @@ await context.close(); await browser.close(); server.close();
 const webmPath = join(outDir, `${sessionId}.webm`);
 const jsonlPath = join(outDir, `${sessionId}.jsonl`);
 await rename(videoPath, webmPath);
+const { createHash } = await import('node:crypto');
+const cfgBytes = await readFile(join(root, 'game/config', `${gameVersion}.json`));
+trace[0].configHash = 'sha256:' + createHash('sha256').update(cfgBytes).digest('hex');
 await writeFile(jsonlPath, trace.map(r => JSON.stringify(r)).join('\n') + '\n');
 const drift = spawnSync(process.execPath, [join(root, 'tools/check-drift.mjs'), webmPath, jsonlPath],
   { encoding: 'utf8' });
 process.stdout.write(drift.stdout || ''); process.stderr.write(drift.stderr || '');
 let driftJson = null;
 try { driftJson = JSON.parse(drift.stdout); } catch { /* reported below */ }
+if (driftJson?.checks?.markersDecoded?.pass && trace[0].videoOffsetMs == null) {
+  trace[0].videoOffsetMs = driftJson.checks.markersDecoded.decoded[0].videoMs;
+  await writeFile(jsonlPath, trace.map(r => JSON.stringify(r)).join('\n') + '\n');
+  const drift2 = spawnSync(process.execPath, [join(root, 'tools/check-drift.mjs'), webmPath, jsonlPath], { encoding: 'utf8' });
+  process.stdout.write(drift2.stdout || ''); process.stderr.write(drift2.stderr || '');
+  drift.status = drift2.status;
+  try { driftJson = JSON.parse(drift2.stdout); } catch {}
+}
 const keyframes = [];
 if (driftJson && driftJson.checks.markersDecoded.pass) {
   const decoded = driftJson.checks.markersDecoded.decoded;

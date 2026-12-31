@@ -71,7 +71,7 @@
       var patience = cfg.patience + Math.floor(rng() * cfg.patienceSpread * 2) - cfg.patienceSpread
         + s.decorLevel * 60;
       if (s.price > 12 && rng() < (s.price - 12) * 0.18) {
-        s.lost++; ev("walkaway_price", { price: s.price }); return;
+        s.lost++; if (s.firstLostTick === null) s.firstLostTick = s.tick; ev("walkaway_price", { price: s.price }); return;
       }
       s.queue.push({ id: s.nextCustomerId++, want: want, patience: patience, maxPatience: patience });
       ev("spawn", { want: want, queue: s.queue.length });
@@ -116,7 +116,7 @@
       if (!tutorialAllows(action.type)) {
         ev("tutorial_lock", { step: s.tutorialStep, blocked: action.type });
       } else if (action.type === "restock") {
-        var n = action.n || 5;
+        var n = Math.max(0, Math.floor(action.n || 5));
         // BUG-003 fixed in v0.3: clamp to capacity (and affordability),
         // charge only for accepted units; overflow is rejected, not sold.
         var accepted = Math.max(0, Math.min(n, s.capacity - s.stock,
@@ -197,7 +197,7 @@
       } else if (action.type === "claim_return_gift") {
         if (s.returnGiftPending) {
           s.returnGiftPending = false;
-          s.coins += cfg.returnGiftCoins; s.stock += cfg.returnGiftStock;
+          s.coins += cfg.returnGiftCoins; s.stock = Math.min(s.capacity, s.stock + cfg.returnGiftStock);
           ev("return_gift_claimed", { coins: s.coins, stock: s.stock, streakDays: s.streakDays });
         } else ev("return_gift_unavailable", {});
       }

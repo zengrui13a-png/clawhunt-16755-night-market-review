@@ -1,5 +1,9 @@
 # Changelog
 
+## post-v0.3 review fixes (HEAD, tags unchanged)
+Return-gift stock clamped to capacity; walkaway sets firstLostTick;
+restock count floored to integer. Formal traces replay via tagged sim.
+
 ## v0.3 — commercialisation bug fixes + tuning
 BUG-001 fixed: bundle discount applied exactly once (24, not 19, on a
 30-coin bundle). BUG-003 fixed: restock clamps to capacity and charges
