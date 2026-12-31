@@ -55,11 +55,11 @@ t("BUG-001 bundle discount double-applied (v0.1)", () => {
   g.step({ type: "serve" });
   assert.equal(g.state.coins - before, 19); // round(round(30*.8)*.8), not 24
 });
-t("BUG-002 head-of-queue patience immortal (v0.1)", () => {
+t("BUG-002 fixed: head-of-queue patience decays (v0.2)", () => {
   const g = sim.createGame(42, { profile: "payer" });
   let s; for (let i = 0; i < 600; i++) s = g.step({ type: "none" });
-  assert.ok(s.queue.length >= 1);
-  assert.equal(s.queue[0].patience, s.queue[0].maxPatience);
+  assert.ok(s.lost > 0);
+  if (s.queue.length) assert.ok(s.queue[0].patience < s.queue[0].maxPatience);
 });
 t("BUG-003 restock overflow beyond capacity (v0.1)", () => {
   const g = sim.createGame(1, { profile: "payer" });

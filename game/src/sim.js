@@ -1,4 +1,4 @@
-// Night Market Launch Review - deterministic headless sim (v0.1)
+// Night Market Launch Review - deterministic headless sim (v0.2)
 // Original shop-management game with a simulated commercialisation layer
 // (shop / simulated IAP gems / rewarded-ad slot / tutorial / retention
 // loop / economy table). UMD pure logic: no DOM, no Math.random, no
@@ -23,8 +23,8 @@
   var DEFAULTS = {
     durationTicks: DURATION_TICKS, tickRate: TICK_RATE,
     capacity: 20, startCoins: 100, startStock: 8, basePrice: 10,
-    costPerUnit: 7, spawnEvery: 90, patience: 420, patienceSpread: 150,
-    serveTicks: 105, adCooldown: 1200, adWatchTicks: 180, adReward: 15,
+    costPerUnit: 7, spawnEvery: 90, patience: 450, patienceSpread: 150,
+    serveTicks: 96, adCooldown: 1200, adWatchTicks: 180, adReward: 15,
     bundleSize: 3, bundleDiscount: 0.2, promoCost: 20, promoCustomers: 3,
     expansionCostGems: 60, expansionGain: 12, decorCostGems: 30,
     tutorialReward: 10, dailyGoalReward: 25, returnGiftCoins: 40,
@@ -70,7 +70,7 @@
       var want = 1 + Math.floor(rng() * 3);
       var patience = cfg.patience + Math.floor(rng() * cfg.patienceSpread * 2) - cfg.patienceSpread
         + s.decorLevel * 60;
-      if (s.price > 12 && rng() < (s.price - 12) * 0.12) {
+      if (s.price > 12 && rng() < (s.price - 12) * 0.18) {
         s.lost++; ev("walkaway_price", { price: s.price }); return;
       }
       s.queue.push({ id: s.nextCustomerId++, want: want, patience: patience, maxPatience: patience });
@@ -196,12 +196,11 @@
           ev("return_gift_claimed", { coins: s.coins, stock: s.stock, streakDays: s.streakDays });
         } else ev("return_gift_unavailable", {});
       }
-      // Patience decay.
-      // BUG-002 (genuine, v0.1): head of queue never loses patience, so a
-      // blocked head customer waits forever and masks queue pressure.
-      for (var j = 1; j < s.queue.length; j++) s.queue[j].patience--;
+      // Patience decay. BUG-002 fixed in v0.2: the whole queue decays,
+      // including the head (v0.1 head was immortal and masked pressure).
+      for (var j = 0; j < s.queue.length; j++) s.queue[j].patience--;
       var before = s.queue.length;
-      s.queue = s.queue.filter(function (cu, idx) { return idx === 0 || cu.patience > 0; });
+      s.queue = s.queue.filter(function (cu) { return cu.patience > 0; });
       var lostNow = before - s.queue.length;
       if (lostNow > 0) {
         s.lost += lostNow; s.streak = 0; s.rep = Math.max(0, s.rep - 2 * lostNow);
@@ -344,6 +343,6 @@
     createGame: createGame, runSession: runSession, createPolicy: createPolicy,
     classify: classify, resultOf: resultOf, mulberry32: mulberry32,
     DEFAULTS: DEFAULTS, PROFILES: PROFILES, POLICIES: POLICIES,
-    TICK_RATE: TICK_RATE, DURATION_TICKS: DURATION_TICKS, VERSION: "v0.1"
+    TICK_RATE: TICK_RATE, DURATION_TICKS: DURATION_TICKS, VERSION: "v0.2"
   };
 });

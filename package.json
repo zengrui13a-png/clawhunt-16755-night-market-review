@@ -1,8 +1,8 @@
 {
   "name": "night-market-16755",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Night Market Launch Review - commercialisation playtest-review package (v0.1)",
+  "description": "Night Market Launch Review - commercialisation playtest-review package (v0.2)",
   "scripts": {
     "verify:traces": "node tools/verify-traces.mjs && node tools/bug-checks.mjs",
     "record": "node tools/record.mjs",
@@ -13,7 +13,11 @@
     "test": "node tests/sim.test.mjs",
     "serve": "python3 -m http.server 8000"
   },
-  "devDependencies": { "@playwright/test": "1.66.1" },
-  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "license": "SEE LICENSE IN LICENSES.md"
 }
