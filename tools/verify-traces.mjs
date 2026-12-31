@@ -70,16 +70,17 @@ for (const id of expected) {
   let mono = true;
   for (let i = 1; i < recs.length; i++) {
     if (!(recs[i].seq > recs[i - 1].seq)) mono = false;
-    if (recs[i].tick != null && recs[i - 1].tick != null && recs[i].tick < recs[i - 1].tick) mono = false;
-    if (recs[i].tMs != null && recs[i - 1].tMs != null && recs[i].tMs < recs[i - 1].tMs) mono = false;
+    if (typeof recs[i].tick !== 'number' || typeof recs[i].tMs !== 'number') mono = false;
+    else if (i > 1 && (recs[i].tick < recs[i-1].tick || recs[i].tMs < recs[i-1].tMs)) mono = false;
+    if (typeof recs[i].tick === 'number' && Math.abs(recs[i].tMs - recs[i].tick*1000/60) > 1) mono = false;
   }
-  check(`${id} schema header/result/sync x3`, header.type === 'header' && result.type === 'result' && syncs.length === 3,
+  check(`${id} schema header/result/sync x3`, header.type === 'header' && result.type === 'result' && syncs.length === 3 && syncs.map(s=>s.marker+ '@'+s.tick).join(',') === 'match-start@0,midpoint@1800,match-end@3600',
     `header=${header.type} result=${result.type} sync=${syncs.length}`);
   check(`${id} seq/tick/tMs monotonic`, mono);
   let expectedCommit='', expectedHash='';
   try { expectedCommit = execFileSync('git',['rev-parse','--short=7',header.gameVersion],{cwd:root,encoding:'utf8'}).trim();
-        expectedHash = 'sha256:'+createHash('sha256').update(readFileSync(join(root,'game/config',header.gameVersion+'.json'))).digest('hex'); } catch {}
-  check(`${id} header fields & tag commit & config hash`, !!(header.gameVersion && header.gitCommit===expectedCommit && header.configHash===expectedHash && typeof header.videoOffsetMs==='number' &&
+        expectedHash = 'sha256:'+createHash('sha256').update(execFileSync('git',['show',header.gameVersion+':game/config/'+header.gameVersion+'.json'],{cwd:root})).digest('hex'); } catch {}
+  check(`${id} header fields & tag commit & config hash`, !!(header.gameVersion && expectedCommit && expectedHash && header.gitCommit===expectedCommit && header.configHash===expectedHash && typeof header.videoOffsetMs==='number' &&
     header.seed != null && header.mode && header.profile && header.strategy),
     `version=${header.gameVersion} commit=${header.gitCommit}/${expectedCommit} offset=${header.videoOffsetMs} mode=${header.mode} profile=${header.profile}`);
   versions[header.gameVersion] = (versions[header.gameVersion] || 0) + 1;
@@ -110,13 +111,13 @@ for (const id of expected) {
     videoDurationMs: driftDetail?.videoDurationMs ?? null,
     markers: markerItems,
     totalDriftMs: driftDetail?.checks?.totalDrift?.ms ?? null,
-    maxDriftMs: markerItems ? Math.max(...markerItems.map(m => m.driftMs)) : null,
+    maxDriftMs: markerItems ? Math.max(...markerItems.map(m => m.driftMs), driftDetail?.checks?.videoOffsetMatch?.driftMs ?? 0) : null,
     replayMatch: null
   };
   sessionDetails.push(detail);
   const kfDir = join(root, 'traces', 'keyframes');
   const kfs = existsSync(kfDir) ? readdirSync(kfDir).filter(f => f.startsWith(id + '-tick') && f.endsWith('.png')) : [];
-  const manifestKfsOk = Array.isArray(slot?.keyframes) && slot.keyframes.length >= 3 && slot.keyframes.every(p => existsSync(join(root, p)));
+  const manifestKfsOk = Array.isArray(slot?.keyframes) && slot.keyframes.length >= 3 && new Set(slot.keyframes).size===slot.keyframes.length && slot.keyframes.every(p => p.startsWith(`traces/keyframes/${id}-tick`) && p.endsWith('.png') && existsSync(join(root,p)) && statSync(join(root,p)).size>0);
   check(`${id} keyframes >=3 & manifest paths exist`, kfs.length >= 3 && manifestKfsOk, kfs.join(', ') || 'none');
   detail.keyframes = kfs;
   const vsim = loadTaggedSim(header.gameVersion);
@@ -131,8 +132,10 @@ for (const id of expected) {
     let snap = g.snapshot();
     while (!snap.done) snap = g.step(byTick.get(snap.tick) || { type: 'none' });
     const end = vsim.resultOf(snap);
+    const recEvents = recs.filter(r=>r.type==='event').map(r=>r.tick+':'+r.event).join('|');
+    const repEvents = (g.snapshot(true).events||[]).map(e=>e.tick+':'+e.type).join('|');
     detail.replayMatch = end.label === result.label && end.netProfit === result.netProfit &&
-      end.served === result.served && end.lost === result.lost;
+      end.served === result.served && end.lost === result.lost && recEvents === repEvents;
     check(`${id} replay label/net/served/lost`, detail.replayMatch,
       `replay=${end.label}/${end.netProfit}/${end.served}/${end.lost} recorded=${result.label}/${result.netProfit}/${result.served}/${result.lost} via tag ${header.gameVersion}`);
   }

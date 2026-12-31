@@ -20,7 +20,9 @@ const probe = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries'
 const videoDurationMs = Math.round(parseFloat(probe.format.duration) * 1000);
 const records = readFileSync(jsonl, 'utf8').trim().split('\n').map(l => JSON.parse(l));
 const syncs = records.filter(r => r.type === 'sync');
-if (syncs.length !== 3) { console.error(`FAIL sync markers in jsonl: ${syncs.length} != 3`); process.exit(1); }
+const wantSync = [['match-start',0],['midpoint',1800],['match-end',3600]];
+if (syncs.length !== 3 || !wantSync.every(([m,t],i)=>syncs[i].marker===m && syncs[i].tick===t)) {
+  console.error('FAIL sync markers must be match-start@0/midpoint@1800/match-end@3600'); process.exit(1); }
 // Extract 20fps 96x54 rgb24 frames via ffmpeg pipe.
 const W = 96, H = 54, FPS = 20, frameBytes = W * H * 3;
 const ff = spawnSync('ffmpeg', ['-v', 'error', '-i', webm, '-vf', `fps=${FPS},scale=${W}:${H}`,

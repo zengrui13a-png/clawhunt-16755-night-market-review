@@ -20,7 +20,7 @@ conversion, ARPDAU or D1 retention measurements.
 - Payer (01/03/07/12): expansion bought at tick 0 (session-07,
   60 gems, capacity 20->32). Payback is weak: capacity rarely binds for
   a balanced player (maxStock well under 20), so the purchase is
-  insurance, not power; same-seed shopper-vs-balanced net gap is small
+  insurance, not power; cross-profile payer/shopper vs new_user/balanced median net gap is small (-7/-8/-6, profile-confounded)
   (balance-analysis.md). Pay point is mistimed — it fires before the
   stock-out pain it solves. P2: surface the offer at the first
   restock_full event (proposed) / stock-out, and give decor a visible effect (patience
