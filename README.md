@@ -38,7 +38,9 @@ HEAD adds post-v0.3 review hardening fixes (see CHANGELOG.md); formal
 traces and bug dual assertions replay against the immutable
 v0.1/v0.2/v0.3 tags.
 All five outcome labels (profit/loss/breakeven/high-score/boundary)
-occur in every version; modes 6 strategy-bot / 6 scripted /
+occur by actualLabel in every version (manifest: session-12 target
+profit landed boundary, session-15 target boundary landed profit;
+per-version actual coverage stays 5/5); modes 6 strategy-bot / 6 scripted /
 3 keyboard-agent; profiles new_user/payer/returning_user all covered.
 Measured max marker drift 150 ms (gate <=200 ms), sessions
 2.28-2.76 MiB (gate <=6 MiB), `npm test` 14/14, `npm run verify:traces` PASS
@@ -67,6 +69,8 @@ Measured max marker drift 150 ms (gate <=200 ms), sessions
 ### Trace JSONL Schema (summary; full spec in traces/SCHEMA.md)
 - header: seq,type,schemaVersion,sessionId,gameVersion,gitCommit,configHash,seed,tickRate,mode,strategy,profile,videoFile,videoOffsetMs,videoTailPaddingMs
 - sync/input/event/snapshot/result: seq,type,tick,tMs plus marker/action/event/state/label payloads; snapshots every 60 ticks.
+- review/ (full spec review/SCHEMA.md): rubric axes, per-version/per-scene matrix + 3-profile evaluations, commercialisation review, bug-001..004 (commit/scene/repro/expected vs actual/fixed version).
+- logs/alignment-check.json: per-session marker + decoded frame timestamps, drift ms, gate pass/fail.
 
 ## Alignment definition (two layers, no overclaim)
 Logical: JSONL input/event/snapshot share the sim tick clock; the HUD
