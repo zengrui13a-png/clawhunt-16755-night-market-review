@@ -12,7 +12,7 @@ conversion, ARPDAU or D1 retention measurements.
   complete by tick 46-92 (TTFV: first serve inside step 2, <2 s for an
   agent; a human would need dwell time the current flow does not
   enforce). First frustration (first lost_patience) lands tick
-  425-859. The forced promo in tutorial step 3 spends 15-20 coins
+  425-859 (firstLostTick in tagged traces counts lost_patience only; HEAD post-v0.3 also sets it on walkaway, so HEAD first-lost can be earlier). The forced promo in tutorial step 3 spends 15-20 coins
   before margin is understood — P2: make step 3 "open the shop/ad
   panel" instead of spending. New users hit the expansion paywall with
   0 gems and no earn-back path (session-15): the shop is visible but
@@ -41,7 +41,7 @@ rewards (+135 coins) while serving was locked, queue hit the boundary
 tick 28, ad_reward x9) make the abuse auditable in JSONL. v0.3 guard +
 reward 15->18: session-11 took 3 clean rewards (+54, ~9% of revenue
 600) with lost only 6. Watch lock (180 ticks) costs roughly 2 serves
-(~12 coins margin at default price), so +18 is mildly positive when
+(~8 coins expected margin at default price: want uniform 1-3, margins 3/6/3 incl. bundle discount, avg 4/serve, no streak), so +18 is positive when
 queue <= 4 and negative under queue pressure; the adwatcher policy's
 queue<=4 gate is the right suppression rule to productise
 ("queue >= 5: hide non-initiated ad prompts").
@@ -49,7 +49,7 @@ queue<=4 gate is the right suppression rule to productise
 ## Pay points and economy sinks/sources
 Sources: serve revenue (dominant), ad +18, tutorial +10, daily +25,
 return +40. Sinks: restock 7/item, promo 15 (v0.3; was 20 and
-negative-ROI: 3 customers x ~2 items x 3 margin = 18 < 20). Gems only
+negative-ROI, and still direct-negative in v0.3: 3 customers x avg margin 4 (want uniform 1-3, margins 3/6/3 incl. bundle discount, no streak) = 12 < 15; v0.1/v0.2 double discount made it 3 x 2.33 = 7 < 20. Promo pays only via streak/rep/queue-fill, not direct margin — P2: cut to 10 or add a 4th customer). Gems only
 sink: 120-gem payer can buy expansion+decor (90) with 30 left over and
 no further use; non-payers earn zero gems. That asymmetry is the
 biggest commercial-design gap in the package: no earn-back loop means
@@ -68,5 +68,5 @@ first completes, so the final third of a session keeps a target.
 2. Shop offer triggered by stock-out pain, not tick 0.
 3. Tutorial step 3 without forced spend; human dwell pacing.
 4. Ad prompt suppression at queue >= 5.
-5. Premium price still dominant (session-06 net 320 with 24 walkaways):
+5. Premium price still dominant (v0.2 session-06 net 320 with 24 walkaways; v0.3 premium median net 344, balance-analysis.md):
    elasticity or rep penalty needs another pass before live pricing.

@@ -19,7 +19,7 @@ Commits: v0.1 dbd79e4, v0.2 9067ee3, v0.3 fa97e6d.
 | agent credibility | 1 | 1 | 1 | deterministic/keyboard agents labelled non-human; tutorial speed is agent, not human |
 | locatability | 2 | 2 | 2 | claims anchored to version/session/tick/keyframe/commit |
 | price elasticity | 0 | 1 | 1 | walkaway x10 session-01, x24 session-06; premium still dominant v0.3 |
-| promo ROI | 0 | 0 | 1 | promo median net 57/41/114 by version (balance-analysis.md) |
+| promo ROI | 0 | 0 | 1 | new_user/promo median net 57/41/114 by version (balance-analysis.md; payer/promo 73/46/120 in logs) |
 | technical stability | 2 | 2 | 2 | drift <=200 ms gate, replay exact (logs/alignment-check.json) |
 
 Launch gate judgement: v0.1 No-Go (ad exploit + immortal queue head +
@@ -32,8 +32,8 @@ simulated-monetisation judgement, not a real-store launch decision.
 | scene | v0.1 | v0.2 | v0.3 | anchor |
 |---|---|---|---|---|
 | tutorial | 1 | 1 | 1 | new_user sessions 02/04/06/09/13/14/15, complete tick 46-92 |
-| shop/paywall | 1 | 1 | 1 | session-07 purchase tick 0; session-15 paywall 0 gems |
-| ad slot | 0 | 0 | 2 | session-05 BUG-004 x9 rewards; session-11 3 clean rewards |
+| shop/paywall | 1 | 1 | 1 | no v0.1 shop trace (score from code/config + BUG-003 probe); session-07 (v0.2) purchase tick 0; session-15 (v0.3) paywall 0 gems |
+| ad slot | 0 | 0 | 2 | session-05 (v0.1) BUG-004 x9 rewards; no v0.2 ad trace (score from BUG-004 dual assertion); session-11 (v0.3) 3 clean rewards |
 | core loop/queue | 1 | 2 | 2 | BUG-002 immortal head v0.1; honest lost rate v0.2+ |
 | end/retention | 1 | 1 | 1 | daily goal tick 1526-2310, no replacement hook |
 

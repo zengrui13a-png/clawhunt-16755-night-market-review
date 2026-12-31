@@ -34,9 +34,7 @@ Status: complete 15-session set recorded 2026-12-31 from the PlayCanvas
 entry. Real linear version chain, tags never moved: v0.1 dbd79e4
 (prototype, 4 genuine bugs), v0.2 9067ee3 (queue-head patience fix +
 balance), v0.3 fa97e6d (bundle/restock/ad fixes + commercial tuning).
-HEAD adds post-v0.3 review hardening fixes (see CHANGELOG.md); formal
-traces and bug dual assertions replay against the immutable
-v0.1/v0.2/v0.3 tags.
+HEAD adds post-v0.3 review hardening fixes (see CHANGELOG.md), including three small sim changes (return-gift stock clamp, walkaway sets firstLostTick, restock count floored); `npm run serve`/`npm test` run HEAD sim, while formal traces and bug dual assertions replay against the immutable v0.1/v0.2/v0.3 tags. Do not compare HEAD live behaviour tick-for-tick with recorded traces.
 All five outcome labels (profit/loss/breakeven/high-score/boundary)
 occur by actualLabel in every version (manifest: session-12 target
 profit landed boundary, session-15 target boundary landed profit;

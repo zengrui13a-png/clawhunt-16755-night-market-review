@@ -10,7 +10,7 @@
 | price / cost | 10 / 7 coins | margin 3/item at default price |
 | bundle | 3 items -20% | intended charge 24 at price 10 |
 | restock | 5 items = 35 coins | capacity 20 (32 after expansion) |
-| promo | 20 coins -> 3 customers | expected margin ~18 at default price: slightly negative, streak/rep dependent |
+| promo | 15 coins (v0.3; 20 in v0.1/v0.2) -> 3 customers | expected direct margin ~12 at default price (want uniform 1-3, margins 3/6/3 incl. bundle discount, avg 4/customer, no streak): still negative direct ROI in v0.3, justified only by streak/rep/queue-fill effects |
 | rewarded ad (sim) | +15 coins, 3 s watch lock, 20 s cooldown | ~2 serves of opportunity cost |
 | expansion (sim IAP) | 60 gems -> +12 capacity | payer starts with 120 gems |
 | decor (sim IAP) | 30 gems -> +10 rep, +60 patience | |
