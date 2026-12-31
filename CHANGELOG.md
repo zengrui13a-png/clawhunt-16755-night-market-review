@@ -2,7 +2,9 @@
 
 ## post-v0.3 review fixes (HEAD, tags unchanged)
 Return-gift stock clamped to capacity; walkaway sets firstLostTick;
-restock count floored to integer. Formal traces replay via tagged sim.
+restock count floored to integer. Review hardening: verify/drift/
+replay gates, doc alignment (daily-goal profile wording, session-15
+target note). Formal traces replay via tagged sim.
 
 ## v0.3 — commercialisation bug fixes + tuning
 BUG-001 fixed: bundle discount applied exactly once (24, not 19, on a
