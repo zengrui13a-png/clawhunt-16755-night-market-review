@@ -10,7 +10,7 @@ PASS session-01 seq/tick/tMs monotonic
 PASS session-01 header fields — version=v0.1 mode=strategy-bot profile=payer
 PASS session-01 manifest slot matches header/result — target=high-score actual=high-score
 PASS session-01 drift/size/resolution gate — exit=0
-PASS session-01 keyframes >=3 — session-01-tick1779.png, session-01-tick2292.png, session-01-tick3552.png, session-01-tick60.png
+PASS session-01 keyframes >=3 — session-01-tick1767.png, session-01-tick2292.png, session-01-tick3540.png, session-01-tick60.png
 PASS session-01 replay label/net/served/lost — replay=high-score/475/31/11 recorded=high-score/475/31/11 via tag v0.1
 PASS session-02 schema header/result/sync x3 — header=header result=result sync=3
 PASS session-02 seq/tick/tMs monotonic
@@ -52,7 +52,7 @@ PASS session-07 seq/tick/tMs monotonic
 PASS session-07 header fields — version=v0.2 mode=scripted profile=payer
 PASS session-07 manifest slot matches header/result — target=profit actual=profit
 PASS session-07 drift/size/resolution gate — exit=0
-PASS session-07 keyframes >=3 — session-07-tick1776.png, session-07-tick18.png, session-07-tick3552.png, session-07-tick60.png
+PASS session-07 keyframes >=3 — session-07-tick1776.png, session-07-tick18.png, session-07-tick3546.png, session-07-tick60.png
 PASS session-07 replay label/net/served/lost — replay=profit/115/30/9 recorded=profit/115/30/9 via tag v0.2
 PASS session-08 schema header/result/sync x3 — header=header result=result sync=3
 PASS session-08 seq/tick/tMs monotonic

@@ -15,9 +15,9 @@
       "gitCommit": "dbd79e4",
       "construction": "deterministic strategy agent (not a human), seed selection",
       "keyframes": [
-        "traces/keyframes/session-01-tick1779.png",
+        "traces/keyframes/session-01-tick1767.png",
         "traces/keyframes/session-01-tick2292.png",
-        "traces/keyframes/session-01-tick3552.png",
+        "traces/keyframes/session-01-tick3540.png",
         "traces/keyframes/session-01-tick60.png"
       ]
     },
@@ -131,7 +131,7 @@
       "keyframes": [
         "traces/keyframes/session-07-tick1776.png",
         "traces/keyframes/session-07-tick18.png",
-        "traces/keyframes/session-07-tick3552.png",
+        "traces/keyframes/session-07-tick3546.png",
         "traces/keyframes/session-07-tick60.png"
       ]
     },

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T01:15:56.735Z",
+  "generatedAt": "2026-12-31T01:25:30.253Z",
   "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
   "ffprobe": "ffprobe version 9.1 Copyright (c) 2007-2026 the FFmpeg developers",
   "gate": "total+marker drift <=200ms decoded from WebM frames, 960x540, <=6MiB",
@@ -66,7 +66,7 @@
     "shop_purchase": 1,
     "shop_paywall": 1
   },
-  "maxDriftMs": 200,
+  "maxDriftMs": 150,
   "sessions": [
     {
       "sessionId": "session-01",
@@ -77,36 +77,36 @@
       "seed": 4,
       "label": "high-score",
       "netProfit": 475,
-      "sizeBytes": 2497594,
+      "sizeBytes": 2448814,
       "resolution": "960x540",
-      "videoDurationMs": 61880,
+      "videoDurationMs": 62080,
       "markers": [
         {
           "marker": "match-start",
           "jsonlMs": 0,
-          "videoMs": 350,
+          "videoMs": 700,
           "driftMs": 0
         },
         {
           "marker": "midpoint",
           "jsonlMs": 30000,
-          "videoMs": 30500,
-          "driftMs": 150
+          "videoMs": 30650,
+          "driftMs": 50
         },
         {
           "marker": "match-end",
           "jsonlMs": 60000,
-          "videoMs": 60550,
-          "driftMs": 200
+          "videoMs": 60700,
+          "driftMs": 0
         }
       ],
-      "totalDriftMs": 200,
-      "maxDriftMs": 200,
+      "totalDriftMs": 0,
+      "maxDriftMs": 50,
       "replayMatch": true,
       "keyframes": [
-        "session-01-tick1779.png",
+        "session-01-tick1767.png",
         "session-01-tick2292.png",
-        "session-01-tick3552.png",
+        "session-01-tick3540.png",
         "session-01-tick60.png"
       ]
     },
@@ -329,9 +329,9 @@
       "seed": 12,
       "label": "profit",
       "netProfit": 115,
-      "sizeBytes": 2652630,
+      "sizeBytes": 2568030,
       "resolution": "960x540",
-      "videoDurationMs": 62000,
+      "videoDurationMs": 61920,
       "markers": [
         {
           "marker": "match-start",
@@ -348,17 +348,17 @@
         {
           "marker": "match-end",
           "jsonlMs": 60000,
-          "videoMs": 60650,
-          "driftMs": 200
+          "videoMs": 60550,
+          "driftMs": 100
         }
       ],
-      "totalDriftMs": 200,
-      "maxDriftMs": 200,
+      "totalDriftMs": 100,
+      "maxDriftMs": 100,
       "replayMatch": true,
       "keyframes": [
         "session-07-tick1776.png",
         "session-07-tick18.png",
-        "session-07-tick3552.png",
+        "session-07-tick3546.png",
         "session-07-tick60.png"
       ]
     },
