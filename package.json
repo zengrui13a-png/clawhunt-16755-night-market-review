@@ -1,8 +1,8 @@
 {
   "name": "night-market-16755",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "Night Market Launch Review - commercialisation playtest-review package (v0.2)",
+  "description": "Night Market Launch Review - commercialisation playtest-review package (v0.3)",
   "scripts": {
     "verify:traces": "node tools/verify-traces.mjs && node tools/bug-checks.mjs",
     "record": "node tools/record.mjs",

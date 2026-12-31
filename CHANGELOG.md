@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3 — commercialisation bug fixes + tuning
+BUG-001 fixed: bundle discount applied exactly once (24, not 19, on a
+30-coin bundle). BUG-003 fixed: restock clamps to capacity and charges
+only for accepted units. BUG-004 fixed: re-tapping the ad slot while
+watching is rejected instead of stacking rewards. Commercial tuning
+from review: promo 20 -> 15 coins (was negative-ROI at default price),
+ad reward 15 -> 18 (watch lock costs ~2 serves).
+
 ## v0.2 — patience fix + balance
 BUG-002 fixed: whole queue patience decays including the head.
 Balance from v0.1 review: serve time 105 -> 96 ticks and patience

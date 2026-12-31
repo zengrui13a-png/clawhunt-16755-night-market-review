@@ -53,7 +53,7 @@ t("BUG-001 bundle discount double-applied (v0.1)", () => {
   g.state.stock = 10; g.state.price = 10; g.state.streak = 0;
   const before = g.state.coins;
   g.step({ type: "serve" });
-  assert.equal(g.state.coins - before, 19); // round(round(30*.8)*.8), not 24
+  assert.equal(g.state.coins - before, 24); // round(30*.8), not double-discounted 19
 });
 t("BUG-002 fixed: head-of-queue patience decays (v0.2)", () => {
   const g = sim.createGame(42, { profile: "payer" });
@@ -65,12 +65,12 @@ t("BUG-003 restock overflow beyond capacity (v0.1)", () => {
   const g = sim.createGame(1, { profile: "payer" });
   g.state.coins = 1000;
   const s = g.step({ type: "restock", n: 50 });
-  assert.ok(s.stock > s.capacity, "stock=" + s.stock);
+  assert.equal(s.stock, s.capacity); assert.equal(s.coins, 1000 - (s.capacity - 12) * 7);
 });
 t("BUG-004 ad rewards stack during watch (v0.1)", () => {
   const g = sim.createGame(1, { profile: "payer" });
   let s; for (let i = 0; i < 400; i++) s = g.step(i % 20 === 0 ? { type: "ad" } : { type: "none" });
-  assert.ok(s.adRewards >= 3, "adRewards=" + s.adRewards);
+  assert.equal(s.adRewards, 1);
 });
 t("ad watch locks serving (opportunity cost)", () => {
   const g = sim.createGame(1, { profile: "payer" });

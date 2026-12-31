@@ -1,4 +1,4 @@
-// Night Market Launch Review - deterministic headless sim (v0.2)
+// Night Market Launch Review - deterministic headless sim (v0.3)
 // Original shop-management game with a simulated commercialisation layer
 // (shop / simulated IAP gems / rewarded-ad slot / tutorial / retention
 // loop / economy table). UMD pure logic: no DOM, no Math.random, no
@@ -24,8 +24,8 @@
     durationTicks: DURATION_TICKS, tickRate: TICK_RATE,
     capacity: 20, startCoins: 100, startStock: 8, basePrice: 10,
     costPerUnit: 7, spawnEvery: 90, patience: 450, patienceSpread: 150,
-    serveTicks: 96, adCooldown: 1200, adWatchTicks: 180, adReward: 15,
-    bundleSize: 3, bundleDiscount: 0.2, promoCost: 20, promoCustomers: 3,
+    serveTicks: 96, adCooldown: 1200, adWatchTicks: 180, adReward: 18,
+    bundleSize: 3, bundleDiscount: 0.2, promoCost: 15, promoCustomers: 3,
     expansionCostGems: 60, expansionGain: 12, decorCostGems: 30,
     tutorialReward: 10, dailyGoalReward: 25, returnGiftCoins: 40,
     returnGiftStock: 6, streakBonusAt: 8, streakBonusRate: 0.2
@@ -116,15 +116,20 @@
       if (!tutorialAllows(action.type)) {
         ev("tutorial_lock", { step: s.tutorialStep, blocked: action.type });
       } else if (action.type === "restock") {
-        var n = action.n || 5, cost = n * cfg.costPerUnit;
-        if (s.coins >= cost) {
-          s.coins -= cost; s.restockSpend += cost;
-          // BUG-003 (genuine, v0.1): no capacity clamp; stock can exceed
-          // capacity, so a hoarding player stockpiles past the shop limit.
-          s.stock += n;
-          ev("restock", { n: n, cost: cost, stock: s.stock, capacity: s.capacity });
+        var n = action.n || 5;
+        // BUG-003 fixed in v0.3: clamp to capacity (and affordability),
+        // charge only for accepted units; overflow is rejected, not sold.
+        var accepted = Math.max(0, Math.min(n, s.capacity - s.stock,
+          Math.floor(s.coins / cfg.costPerUnit)));
+        if (accepted > 0) {
+          var cost = accepted * cfg.costPerUnit;
+          s.coins -= cost; s.restockSpend += cost; s.stock += accepted;
+          ev("restock", { n: accepted, requested: n, cost: cost,
+            stock: s.stock, capacity: s.capacity });
           tutorialAdvance("restock");
-        } else ev("restock_fail", { coins: s.coins, cost: cost });
+        } else if (s.stock >= s.capacity) {
+          ev("restock_full", { stock: s.stock, capacity: s.capacity });
+        } else ev("restock_fail", { coins: s.coins });
       } else if (action.type === "setPrice") {
         s.price = Math.max(1, Math.min(30, action.price | 0));
         ev("price", { price: s.price });
@@ -136,9 +141,8 @@
           s.busyUntil = s.tick + cfg.serveTicks;
           var gross = c.want * s.price, charge = gross;
           if (c.want >= cfg.bundleSize) {
-            // BUG-001 (genuine, v0.1): bundle discount applied twice.
+            // BUG-001 fixed in v0.3: bundle discount applied exactly once.
             charge = Math.round(gross * (1 - cfg.bundleDiscount));
-            charge = Math.round(charge * (1 - cfg.bundleDiscount));
           }
           if (s.streak >= cfg.streakBonusAt) charge += Math.round(charge * cfg.streakBonusRate);
           s.stock -= c.want; s.coins += charge; s.revenue += charge; s.served++;
@@ -156,10 +160,11 @@
       } else if (action.type === "ad") {
         // Simulated rewarded-ad slot (no real ad SDK). Watching locks
         // serving for adWatchTicks: the opportunity cost is real in-sim.
-        // BUG-004 (genuine, v0.1, commercialisation): cooldown is anchored
-        // at reward completion and there is no "already watching" guard,
-        // so re-tapping during the watch queues stacked rewards.
-        if (s.tick - s.lastAdTick >= cfg.adCooldown) {
+        // BUG-004 fixed in v0.3: re-tapping while watching is rejected
+        // (v0.1/v0.2 queued stacked rewards during the watch).
+        if (s.tick < s.adWatchingUntil) {
+          ev("ad_rejected_watching", { remain: s.adWatchingUntil - s.tick });
+        } else if (s.tick - s.lastAdTick >= cfg.adCooldown) {
           s.adViews++;
           s.adWatchingUntil = Math.max(s.adWatchingUntil, s.tick + cfg.adWatchTicks);
           s.pendingAdRewards.push(s.tick + cfg.adWatchTicks);
@@ -343,6 +348,6 @@
     createGame: createGame, runSession: runSession, createPolicy: createPolicy,
     classify: classify, resultOf: resultOf, mulberry32: mulberry32,
     DEFAULTS: DEFAULTS, PROFILES: PROFILES, POLICIES: POLICIES,
-    TICK_RATE: TICK_RATE, DURATION_TICKS: DURATION_TICKS, VERSION: "v0.2"
+    TICK_RATE: TICK_RATE, DURATION_TICKS: DURATION_TICKS, VERSION: "v0.3"
   };
 });
